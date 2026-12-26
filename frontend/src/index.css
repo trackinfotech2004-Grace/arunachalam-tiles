@@ -23,3 +23,16 @@ button:not(.unstyled){backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14
 /* Official WhatsApp green glass treatment */
 .whatsapp-button{color:#fff!important;background:rgba(37,211,102,.88)!important;border:1px solid rgba(134,239,172,.72)!important;box-shadow:0 8px 24px rgba(18,140,68,.24),inset 0 1px 0 rgba(255,255,255,.3)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .whatsapp-button:hover{background:rgba(31,184,90,.96)!important;border-color:rgba(187,247,208,.9)!important;box-shadow:0 12px 28px rgba(18,140,68,.3),inset 0 1px 0 rgba(255,255,255,.4)!important}
+
+/* Mobile-first renovation hero: portrait media, readable copy and thumb-friendly CTAs */
+.hero-mobile-image{display:none;object-position:center center}
+@media(max-width:767px){
+ .hero-scroll-section{height:100svh;min-height:600px}
+ .hero-mobile-image{display:block;object-position:center center}
+ .hero-stage-video{object-position:center center}
+ .hero-scroll-section>.absolute.inset-0.bg-gradient-to-r{background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.34) 30%,rgba(0,0,0,.82) 100%)}
+ .hero-copy{top:auto;bottom:clamp(4.5rem,11vh,7rem);transform:none!important}
+ .hero-actions{width:100%;max-width:390px}
+ .hero-action-button{width:100%;min-height:50px;font-size:14px;padding-left:1rem;padding-right:1rem}
+ .hero-scroll-section .max-w-7xl{align-items:flex-end;padding-bottom:2.1rem}
+}
