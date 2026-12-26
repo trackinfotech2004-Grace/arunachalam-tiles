@@ -31,7 +31,7 @@ export default function ProductDetail({ settings }) {
             <span className="text-xs font-bold text-brand-indigo bg-brand-light px-3 py-1 rounded-full uppercase">
               {product.category}
             </span>
-            <h1 className="text-3xl font-extrabold text-brand-slate mt-3">{product.name}</h1>
+            <h1 className="text-3xl font-extrabold text-brand-slate mt-3">{product.name}</h1><span className={`inline-flex mt-3 text-xs font-bold px-3 py-1 rounded-full ${product.stock_status==='out_of_stock'?'bg-red-100 text-red-700':product.stock_status==='discontinued'?'bg-slate-100 text-slate-600':'bg-emerald-100 text-emerald-700'}`}>{product.stock_status==='out_of_stock'?'Out of stock':product.stock_status==='discontinued'?'Discontinued':'In stock'}</span>
             <p className="text-2xl font-bold text-brand-indigo mt-2">{product.price}</p>
             <p className="text-slate-600 mt-4 leading-relaxed">{product.description}</p>
 
@@ -52,7 +52,7 @@ export default function ProductDetail({ settings }) {
               rel="noreferrer"
               className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition"
             >
-              <MessageCircle className="w-5 h-5" /> WhatsApp Enquiry
+              <MessageCircle className="w-5 h-5" /> {product.stock_status==='out_of_stock'?'Ask about availability':'WhatsApp Enquiry'}
             </a>
             <Link
               to="/quote"
