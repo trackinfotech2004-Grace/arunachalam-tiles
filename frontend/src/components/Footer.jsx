@@ -29,7 +29,7 @@ export default function Footer({ settings }) {
                 <SocialIcon name={item.icon} />
               </a>
             ))}
-            {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" className="w-10 h-10 rounded-full flex items-center justify-center text-white bg-[#25D366] hover:bg-[#1fb85a] shadow-md transition-transform hover:-translate-y-1"><SocialIcon name="whatsapp" /></a>}
+            {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" className="whatsapp-button w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md transition-transform hover:-translate-y-1"><SocialIcon name="whatsapp" /></a>}
           </div>
         </div>
         <div>
