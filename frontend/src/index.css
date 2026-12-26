@@ -17,3 +17,5 @@
 .admin-nav:hover,.admin-nav.active{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:white;backdrop-filter:blur(12px)}
 button:not(:disabled){transition:transform .2s ease,box-shadow .2s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+button:not(.unstyled){backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 16px rgba(15,23,42,.08);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}button:not(.unstyled):hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 9px 20px rgba(15,23,42,.13)}
