@@ -1,111 +1,26 @@
-const express = require('express');
-const cors = require('cors');
+const express=require('express');
+const cors=require('cors');
 require('dotenv').config();
-const supabase = require('./supabase');
-
-const app = express();
-const PORT = process.env.PORT || 5000;
-
-app.use(cors());
-app.use(express.json());
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'Sri Arunachala Tiles & Ceramics API' });
-});
-
-// ================= PRODUCTS =================
-app.get('/api/products', async (req, res) => {
-  const { category, search } = req.query;
-  let query = supabase.from('products').select('*').order('created_at', { ascending: false });
-  if (category && category !== 'All') query = query.eq('category', category);
-  if (search) query = query.ilike('name', `%${search}%`);
-  const { data, error } = await query;
-  if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
-});
-
-app.get('/api/products/:id', async (req, res) => {
-  const { data, error } = await supabase.from('products').select('*').eq('id', req.params.id).single();
-  if (error) return res.status(404).json({ error: error.message });
-  res.json(data);
-});
-
-app.post('/api/products', async (req, res) => {
-  const { data, error } = await supabase.from('products').insert([req.body]).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.status(201).json(data);
-});
-
-app.put('/api/products/:id', async (req, res) => {
-  const { data, error } = await supabase.from('products').update(req.body).eq('id', req.params.id).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.json(data);
-});
-
-app.delete('/api/products/:id', async (req, res) => {
-  const { error } = await supabase.from('products').delete().eq('id', req.params.id);
-  if (error) return res.status(400).json({ error: error.message });
-  res.json({ message: 'Product deleted' });
-});
-
-// ================= GALLERY =================
-app.get('/api/gallery', async (req, res) => {
-  const { data, error } = await supabase.from('gallery_projects').select('*').order('created_at', { ascending: false });
-  if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
-});
-
-app.post('/api/gallery', async (req, res) => {
-  const { data, error } = await supabase.from('gallery_projects').insert([req.body]).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.status(201).json(data);
-});
-
-app.delete('/api/gallery/:id', async (req, res) => {
-  const { error } = await supabase.from('gallery_projects').delete().eq('id', req.params.id);
-  if (error) return res.status(400).json({ error: error.message });
-  res.json({ message: 'Project deleted' });
-});
-
-// ================= ENQUIRIES / QUOTES =================
-app.get('/api/enquiries', async (req, res) => {
-  const { data, error } = await supabase.from('enquiries').select('*').order('created_at', { ascending: false });
-  if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
-});
-
-app.post('/api/enquiries', async (req, res) => {
-  const { data, error } = await supabase.from('enquiries').insert([req.body]).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.status(201).json(data);
-});
-
-app.put('/api/enquiries/:id', async (req, res) => {
-  const { data, error } = await supabase.from('enquiries').update({ status: req.body.status }).eq('id', req.params.id).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.json(data);
-});
-
-app.delete('/api/enquiries/:id', async (req, res) => {
-  const { error } = await supabase.from('enquiries').delete().eq('id', req.params.id);
-  if (error) return res.status(400).json({ error: error.message });
-  res.json({ message: 'Enquiry deleted' });
-});
-
-// ================= SITE SETTINGS =================
-app.get('/api/settings', async (req, res) => {
-  const { data, error } = await supabase.from('site_settings').select('*').eq('id', 1).single();
-  if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
-});
-
-app.put('/api/settings', async (req, res) => {
-  const { data, error } = await supabase.from('site_settings').update(req.body).eq('id', 1).select().single();
-  if (error) return res.status(400).json({ error: error.message });
-  res.json(data);
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+const {createClient}=require('@supabase/supabase-js');
+const supabase=require('./supabase');
+const authClient=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_ANON_KEY||process.env.SUPABASE_SERVICE_KEY);
+const app=express();const PORT=process.env.PORT||5000;
+app.use(cors());app.use(express.json({limit:'2mb'}));
+const ADMIN_EMAIL='gracejana123@gmail.com';
+async function requireAdmin(req,res,next){try{const token=(req.headers.authorization||'').replace(/^Bearer\s+/i,'');if(!token)return res.status(401).json({error:'Sign in to continue.'});const {data,error}=await authClient.auth.getUser(token);if(error||!data.user||data.user.email?.toLowerCase()!==ADMIN_EMAIL)return res.status(403).json({error:'Administrator access required.'});req.admin=data.user;next();}catch(e){return res.status(401).json({error:'Unable to verify your session.'});}}
+app.get('/api/health',(req,res)=>res.json({status:'ok',service:'Sri Arunachala Tiles & Ceramics API'}));
+app.get('/api/products',async(req,res)=>{let q=supabase.from('products').select('*').order('created_at',{ascending:false});if(req.query.category&&req.query.category!=='All')q=q.eq('category',req.query.category);if(req.query.search)q=q.ilike('name',`%${req.query.search}%`);const {data,error}=await q;if(error)return res.status(500).json({error:error.message});res.json(data);});
+app.get('/api/products/:id',async(req,res)=>{const {data,error}=await supabase.from('products').select('*').eq('id',req.params.id).single();if(error)return res.status(404).json({error:error.message});res.json(data);});
+app.post('/api/products',requireAdmin,async(req,res)=>{const {data,error}=await supabase.from('products').insert([req.body]).select().single();if(error)return res.status(400).json({error:error.message});res.status(201).json(data);});
+app.put('/api/products/:id',requireAdmin,async(req,res)=>{const {data,error}=await supabase.from('products').update(req.body).eq('id',req.params.id).select().single();if(error)return res.status(400).json({error:error.message});res.json(data);});
+app.delete('/api/products/:id',requireAdmin,async(req,res)=>{const {error}=await supabase.from('products').delete().eq('id',req.params.id);if(error)return res.status(400).json({error:error.message});res.json({message:'Product deleted'});});
+app.get('/api/gallery',async(req,res)=>{const {data,error}=await supabase.from('gallery_projects').select('*').order('created_at',{ascending:false});if(error)return res.status(500).json({error:error.message});res.json(data);});
+app.post('/api/gallery',requireAdmin,async(req,res)=>{const {data,error}=await supabase.from('gallery_projects').insert([req.body]).select().single();if(error)return res.status(400).json({error:error.message});res.status(201).json(data);});
+app.delete('/api/gallery/:id',requireAdmin,async(req,res)=>{const {error}=await supabase.from('gallery_projects').delete().eq('id',req.params.id);if(error)return res.status(400).json({error:error.message});res.json({message:'Project deleted'});});
+app.get('/api/enquiries',requireAdmin,async(req,res)=>{const {data,error}=await supabase.from('enquiries').select('*').order('created_at',{ascending:false});if(error)return res.status(500).json({error:error.message});res.json(data);});
+app.post('/api/enquiries',async(req,res)=>{const {data,error}=await supabase.from('enquiries').insert([req.body]).select().single();if(error)return res.status(400).json({error:error.message});res.status(201).json(data);});
+app.put('/api/enquiries/:id',requireAdmin,async(req,res)=>{const {data,error}=await supabase.from('enquiries').update({status:req.body.status}).eq('id',req.params.id).select().single();if(error)return res.status(400).json({error:error.message});res.json(data);});
+app.delete('/api/enquiries/:id',requireAdmin,async(req,res)=>{const {error}=await supabase.from('enquiries').delete().eq('id',req.params.id);if(error)return res.status(400).json({error:error.message});res.json({message:'Enquiry deleted'});});
+app.get('/api/settings',async(req,res)=>{const {data,error}=await supabase.from('site_settings').select('*').eq('id',1).single();if(error)return res.status(500).json({error:error.message});res.json(data);});
+app.put('/api/settings',requireAdmin,async(req,res)=>{const allowed=['business_name','phone','whatsapp','email','address','working_hours','hero_title','hero_subtitle','hero_image_url','hero_image_2_url','hero_image_3_url','hero_stages','about_title','about_description','founder_name','founder_title','founder_bio','founder_image_url'];const payload=Object.fromEntries(Object.entries(req.body).filter(([k])=>allowed.includes(k)));const {data,error}=await supabase.from('site_settings').update(payload).eq('id',1).select().single();if(error)return res.status(400).json({error:error.message});res.json(data);});
+app.listen(PORT,()=>console.log(`Server running on port ${PORT}`));
