@@ -72,7 +72,7 @@ export default function Products() {
                   <span className="text-xs font-bold text-brand-indigo bg-brand-light px-2.5 py-1 rounded-full">{p.category}</span>
                   <span className="text-xs text-slate-500">{p.finish}</span>
                 </div>
-                <h3 className="font-bold text-lg text-brand-slate mt-3">{p.name}</h3>
+                <div className="flex items-center justify-between gap-2 mt-3"><h3 className="font-bold text-lg text-brand-slate">{p.name}</h3><span className={`text-[11px] font-bold px-2 py-1 rounded-full whitespace-nowrap ${p.stock_status==='out_of_stock'?'bg-red-100 text-red-700':p.stock_status==='discontinued'?'bg-slate-100 text-slate-600':'bg-emerald-100 text-emerald-700'}`}>{p.stock_status==='out_of_stock'?'Out of stock':p.stock_status==='discontinued'?'Discontinued':'In stock'}</span></div>
                 <p className="text-sm text-slate-500 mt-1">Size: {p.size} • Area: {p.usage_area}</p>
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                   <span className="font-bold text-brand-slate">{p.price}</span>
