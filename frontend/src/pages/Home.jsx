@@ -6,12 +6,12 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {fetchApi} from '../api';
 gsap.registerPlugin(ScrollTrigger);
 const fallback=[
-{kicker:'01 / 06 — Discover',title:'Elevate every space with timeless stone.',description:'Premium granite, vitrified tiles and surfaces selected for the way you live.',rail:'Discover'},
-{kicker:'02 / 06 — Foundation',title:'A beautiful foundation for every room.',description:'Explore colours, textures and sizes that bring your vision together.',rail:'Design'},
-{kicker:'03 / 06 — Signature surfaces',title:'Make a statement with every surface.',description:'Thoughtfully selected materials for kitchens, floors and walls.',rail:'Surfaces'},
-{kicker:'04 / 06 — Craftsmanship',title:'Quality you can see and feel.',description:'Reliable guidance and materials chosen with care.',rail:'Quality'},
-{kicker:'05 / 06 — Finishing touch',title:'Bring every detail into harmony.',description:'Find the right finishing touches for a home that feels yours.',rail:'Details'},
-{kicker:'06 / 06 — Complete',title:'Your dream space starts here.',description:'Speak with our team and take the next step with confidence.',rail:'Complete'}];
+{kicker:'01 / 06 — Bare Structure',title:'Every great bathroom starts with a blank canvas.',description:'The existing room, stripped back and ready for a complete transformation.',rail:'Before'},
+{kicker:'02 / 06 — Foundation Stone',title:'The first tiles set the foundation.',description:'Large-format cream marble forms the floor and shower envelope, framed with a deep red border.',rail:'Floor'},
+{kicker:'03 / 06 — Feature Slabs',title:'Bring the walls to life with natural stone.',description:'Book-matched Rosso marble slabs clad the walls, creating a bold, continuous finish.',rail:'Walls'},
+{kicker:'04 / 06 — Glass & Brass',title:'Precision in every fixture and finish.',description:'Frameless shower glass, recessed niches and brushed brass fittings take shape.',rail:'Shower'},
+{kicker:'05 / 06 — Architectural Lighting',title:'The finishing details make the room.',description:'A floating stone vanity, warm LED mirror lighting and carefully crafted details complete the design.',rail:'Vanity'},
+{kicker:'06 / 06 — Complete',title:'A finished space, made to last.',description:'Waterproofed, heated and finished with enduring craftsmanship. Ready for the first long soak.',rail:'Complete'}];
 const gradients=['linear-gradient(120deg,#17131c,#55453d 55%,#a78b70)','linear-gradient(120deg,#1e1a19,#8b7663 55%,#d2c0a5)','linear-gradient(120deg,#1a1516,#603b34 55%,#b78d74)','linear-gradient(120deg,#111b20,#3e6667 55%,#c6ad8a)','linear-gradient(120deg,#17131c,#5d453b 55%,#d6b77c)','linear-gradient(120deg,#100e10,#342b2b 55%,#a78b70)'];
 export default function Home({settings}){
  const [featured,setFeatured]=useState([]);const section=useRef(null);const layers=useRef([]);const copies=useRef([]);const [active,setActive]=useState(0);const [heroProgress,setHeroProgress]=useState(0);
