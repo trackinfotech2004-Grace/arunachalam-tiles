@@ -1,135 +1,34 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Truck, Shield, Wrench, Phone } from 'lucide-react';
-import { fetchApi } from '../api';
-
-export default function Home({ settings }) {
-  const [featured, setFeatured] = useState([]);
-
-  useEffect(() => {
-    fetchApi('/products')
-      .then(data => setFeatured(data.filter(p => p.is_featured).slice(0, 4)))
-      .catch(() => {});
-  }, []);
-
-  return (
-    <div>
-      {/* Hero Banner */}
-      <section className="relative bg-brand-slate text-white overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
-          alt="Luxury Granite Kitchen"
-          className="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 animate-fade-up">
-          <span className="inline-block bg-brand-indigo px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-4">
-            Trusted Since 2012 • Tamil Nadu
-          </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold leading-tight max-w-3xl">
-            {settings?.hero_title || 'Elevate Every Space With Timeless Stone & Tiles'}
-          </h1>
-          <p className="mt-5 text-lg text-slate-200 max-w-2xl">
-            {settings?.hero_subtitle || 'Premium granite, vitrified tiles, ceramic wall tiles, and expert installation across Tamil Nadu.'}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link to="/quote" className="bg-brand-indigo hover:bg-brand-indigoDark text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg flex items-center gap-2 transition">
-              Get a Free Quote <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link to="/products" className="bg-white/10 hover:bg-white/20 backdrop-blur border border-white/30 text-white font-semibold px-7 py-3.5 rounded-xl transition">
-              Browse Catalogue
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Categories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-extrabold text-brand-slate">Featured Categories</h2>
-          <p className="text-slate-500 mt-2">Curated surfaces for homes, kitchens, bathrooms, and commercial spaces</p>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { title: 'Granite', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80' },
-            { title: 'Tiles', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600&q=80' },
-            { title: 'Marble', img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80' },
-            { title: 'Quartz', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&q=80' },
-          ].map(cat => (
-            <Link key={cat.title} to={`/products?category=${cat.title}`} className="group relative rounded-2xl overflow-hidden shadow-md h-52">
-              <img src={cat.img} alt={cat.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-5">
-                <span className="text-white text-xl font-bold">{cat.title}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured Products */}
-      <section className="bg-brand-light py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <h2 className="text-3xl font-extrabold text-brand-slate">Popular Products</h2>
-              <p className="text-slate-600 mt-1">Hand-picked bestsellers from our live catalogue</p>
-            </div>
-            <Link to="/products" className="text-brand-indigo font-semibold flex items-center gap-1 hover:underline">
-              View All <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featured.map(p => (
-              <Link key={p.id} to={`/products/${p.id}`} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group">
-                <div className="h-48 overflow-hidden">
-                  <img src={p.image_url || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80'} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                </div>
-                <div className="p-4">
-                  <span className="text-xs font-bold text-brand-indigo uppercase">{p.category}</span>
-                  <h3 className="font-bold text-brand-slate mt-1">{p.name}</h3>
-                  <p className="text-xs text-slate-500 mt-1">{p.size} • {p.finish}</p>
-                  <p className="text-sm font-bold text-brand-slate mt-3">{p.price}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          {[
-            { icon: Shield, title: 'Premium Quality', desc: 'Grade-A granite slabs & branded vitrified tiles.' },
-            { icon: CheckCircle2, title: 'Transparent Pricing', desc: 'Best wholesale & retail rates with no hidden charges.' },
-            { icon: Truck, title: 'Fast Delivery', desc: 'Safe doorstep delivery across nearby districts.' },
-            { icon: Wrench, title: 'Expert Fitting', desc: 'Precision cutting, polishing, and countertop installation.' },
-          ].map((item, idx) => (
-            <div key={idx} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-brand-indigo transition">
-              <item.icon className="w-8 h-8 text-brand-indigo mb-3" />
-              <h3 className="font-bold text-lg text-brand-slate">{item.title}</h3>
-              <p className="text-sm text-slate-500 mt-2">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Contact Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-brand-indigo text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold">Ready to Transform Your Space?</h2>
-            <p className="text-indigo-100 mt-2">Call us or send your floor plan for an instant free estimate.</p>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            <a href={`tel:${settings?.phone || '+919876543210'}`} className="bg-white text-brand-indigo font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-indigo-50 transition">
-              <Phone className="w-4 h-4" /> Call Showroom
-            </a>
-            <Link to="/quote" className="bg-brand-slate text-white font-bold px-6 py-3 rounded-xl hover:bg-black transition">
-              Request Quote
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {Link} from 'react-router-dom';
+import {ArrowRight,CheckCircle2,Truck,Shield,Wrench,Phone} from 'lucide-react';
+import {gsap} from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+import {fetchApi} from '../api';
+gsap.registerPlugin(ScrollTrigger);
+const fallback=[
+{kicker:'01 / 06 — Discover',title:'Elevate every space with timeless stone.',description:'Premium granite, vitrified tiles and surfaces selected for the way you live.',rail:'Discover'},
+{kicker:'02 / 06 — Foundation',title:'A beautiful foundation for every room.',description:'Explore colours, textures and sizes that bring your vision together.',rail:'Design'},
+{kicker:'03 / 06 — Signature surfaces',title:'Make a statement with every surface.',description:'Thoughtfully selected materials for kitchens, floors and walls.',rail:'Surfaces'},
+{kicker:'04 / 06 — Craftsmanship',title:'Quality you can see and feel.',description:'Reliable guidance and materials chosen with care.',rail:'Quality'},
+{kicker:'05 / 06 — Finishing touch',title:'Bring every detail into harmony.',description:'Find the right finishing touches for a home that feels yours.',rail:'Details'},
+{kicker:'06 / 06 — Complete',title:'Your dream space starts here.',description:'Speak with our team and take the next step with confidence.',rail:'Complete'}];
+const gradients=['linear-gradient(120deg,#17131c,#55453d 55%,#a78b70)','linear-gradient(120deg,#1e1a19,#8b7663 55%,#d2c0a5)','linear-gradient(120deg,#1a1516,#603b34 55%,#b78d74)','linear-gradient(120deg,#111b20,#3e6667 55%,#c6ad8a)','linear-gradient(120deg,#17131c,#5d453b 55%,#d6b77c)','linear-gradient(120deg,#100e10,#342b2b 55%,#a78b70)'];
+export default function Home({settings}){
+ const [featured,setFeatured]=useState([]);const section=useRef(null);const layers=useRef([]);const copies=useRef([]);const [active,setActive]=useState(0);
+ const stages=useMemo(()=>Array.isArray(settings?.hero_stages)&&settings.hero_stages.length===6?settings.hero_stages.map((s,i)=>({...fallback[i],...s})):fallback,[settings?.hero_stages]);
+ useEffect(()=>{fetchApi('/products').then(d=>setFeatured(d.filter(p=>p.is_featured).slice(0,4))).catch(()=>{});},[]);
+ useEffect(()=>{if(!section.current)return;const ctx=gsap.context(()=>{const bg=layers.current.filter(Boolean),text=copies.current.filter(Boolean);gsap.set(bg,{autoAlpha:0,scale:1.06});gsap.set(bg[0],{autoAlpha:1,scale:1});gsap.set(text,{autoAlpha:0,y:35});gsap.set(text[0],{autoAlpha:1,y:0});const tl=gsap.timeline({scrollTrigger:{trigger:section.current,start:'top top',end:'+=4200',pin:true,scrub:.7,anticipatePin:1,onUpdate:self=>setActive(Math.min(5,Math.floor(self.progress*6)))}});for(let i=0;i<5;i++){tl.to(bg[i+1],{autoAlpha:1,scale:1,duration:1,ease:'power1.inOut'},i);tl.to(bg[i],{autoAlpha:0,duration:1},i);tl.to(text[i],{autoAlpha:0,y:-28,duration:.45},i+.1);tl.fromTo(text[i+1],{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:.55},i+.45);}},section);return()=>ctx.revert();},[stages]);
+ const wa=(settings?.whatsapp||settings?.phone||'').replace(/[^0-9]/g,'');
+ return <div>
+ <section ref={section} className="hero-scroll-section relative h-screen min-h-[650px] overflow-hidden bg-[#140f0d] text-white">
+ {stages.map((stage,i)=><div key={i} ref={el=>layers.current[i]=el} className="absolute inset-0 bg-cover bg-center" style={{backgroundImage:stage.image?'linear-gradient(90deg,rgba(10,8,8,.82),rgba(10,8,8,.25)),url('+stage.image+')':gradients[i]}}/>)}
+ <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/25 to-black/35"/>
+ <div className="relative z-10 h-full max-w-7xl mx-auto px-6 md:px-12 flex items-center"><div className="relative w-full max-w-2xl min-h-[310px]">{stages.map((stage,i)=><article key={i} ref={el=>copies.current[i]=el} className="absolute left-0 top-1/2 -translate-y-1/2 w-full"><p className="text-xs md:text-sm tracking-[.25em] uppercase text-white/70 mb-5">{stage.kicker}</p><h1 className="font-serif text-5xl md:text-7xl leading-[1.04] max-w-2xl">{i===0&&settings?.hero_title?settings.hero_title:stage.title}</h1><p className="mt-6 text-base md:text-lg leading-relaxed text-white/75 max-w-xl">{i===0&&settings?.hero_subtitle?settings.hero_subtitle:stage.description}</p>{i===5&&<div className="flex flex-wrap gap-3 mt-8"><Link to="/quote" className="glass-button glass-button-primary px-7 py-3">Get a free quote <ArrowRight size={17}/></Link>{wa&&<a href={'https://wa.me/'+wa} className="glass-button px-7 py-3">WhatsApp us</a>}</div>}</article>)}</div></div>
+ <div className="absolute right-8 md:right-12 top-1/2 -translate-y-1/2 z-20 hidden md:flex flex-col gap-4">{stages.map((s,i)=><div key={i} className={active===i?'flex items-center justify-end gap-3 text-[10px] tracking-[.2em] uppercase text-white':'flex items-center justify-end gap-3 text-[10px] tracking-[.2em] uppercase text-white/35'}>{s.rail}<span className={active===i?'h-px w-9 bg-white':'h-px w-5 bg-white/40'}/></div>)}</div>
+ <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-[10px] tracking-[.28em] uppercase text-white/65">Scroll to explore ↓</div><div className="absolute bottom-0 left-0 h-1 bg-white/20 w-full z-20"><div className="h-full bg-white/80 transition-all" style={{width:((active+1)/6*100)+'%'}}/></div></section>
+ <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><div className="text-center mb-12"><h2 className="text-3xl font-extrabold text-brand-slate">Featured Categories</h2><p className="text-slate-500 mt-2">Curated surfaces for homes, kitchens, bathrooms, and commercial spaces</p></div><div className="grid grid-cols-2 lg:grid-cols-4 gap-6">{[{title:'Granite',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80'},{title:'Tiles',img:'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600&q=80'},{title:'Marble',img:'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80'},{title:'Quartz',img:'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&q=80'}].map(c=><Link key={c.title} to={'/products?category='+c.title} className="group relative rounded-2xl overflow-hidden shadow-md h-52"><img src={c.img} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500"/><div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent flex items-end p-5"><span className="text-white text-xl font-bold">{c.title}</span></div></Link>)}</div></section>
+ <section className="bg-brand-light py-16"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="flex items-end justify-between mb-10"><div><h2 className="text-3xl font-extrabold text-brand-slate">Popular Products</h2><p className="text-slate-600 mt-1">Hand-picked bestsellers from our live catalogue</p></div><Link to="/products" className="text-brand-indigo font-semibold flex items-center gap-1">View All <ArrowRight size={16}/></Link></div><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">{featured.map(p=><Link key={p.id} to={'/products/'+p.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group"><div className="h-48 overflow-hidden"><img src={p.image_url||'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80'} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500"/></div><div className="p-4"><span className="text-xs font-bold text-brand-indigo uppercase">{p.category}</span><h3 className="font-bold text-brand-slate mt-1">{p.name}</h3><p className="text-xs text-slate-500 mt-1">{p.size} • {p.finish}</p><p className="text-sm font-bold mt-3">{p.price}</p></div></Link>)}</div></div></section>
+ <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><div className="grid grid-cols-1 md:grid-cols-4 gap-6">{[{icon:Shield,title:'Premium Quality',desc:'Grade-A granite slabs & branded vitrified tiles.'},{icon:CheckCircle2,title:'Transparent Pricing',desc:'Best wholesale & retail rates with no hidden charges.'},{icon:Truck,title:'Fast Delivery',desc:'Safe doorstep delivery across nearby districts.'},{icon:Wrench,title:'Expert Fitting',desc:'Precision cutting, polishing, and countertop installation.'}].map((item,i)=><div key={i} className="bg-white/70 backdrop-blur p-6 rounded-2xl border border-white shadow-sm"><item.icon className="w-8 h-8 text-brand-indigo mb-3"/><h3 className="font-bold text-lg text-brand-slate">{item.title}</h3><p className="text-sm text-slate-500 mt-2">{item.desc}</p></div>)}</div></section>
+ <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="bg-brand-indigo text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl"><div><h2 className="text-2xl md:text-3xl font-extrabold">Ready to Transform Your Space?</h2><p className="text-indigo-100 mt-2">Call us or send your floor plan for an instant free estimate.</p></div><div className="flex flex-wrap gap-4"><a href={settings?.phone?'tel:'+settings.phone:'/contact'} className="glass-button px-6 py-3"><Phone size={16}/> Call Showroom</a><Link to="/quote" className="glass-button glass-button-primary px-6 py-3">Request Quote</Link></div></div></section>
+ </div>;
 }
