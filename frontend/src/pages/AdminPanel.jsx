@@ -1,217 +1,51 @@
-import { useEffect, useState } from 'react';
-import { Package, Image, MessageSquare, Settings, Trash2, Plus } from 'lucide-react';
-import { fetchApi } from '../api';
+import {useEffect,useState} from 'react';
+import {Link} from 'react-router-dom';
+import {LayoutDashboard,Home,Package,Images,UserRound,MessageSquare,LogOut,Plus,Trash2,Upload,Save,ExternalLink} from 'lucide-react';
+import {fetchApi} from '../api';
+import {supabase,ADMIN_EMAIL,uploadSiteImage} from '../lib/supabase';
 
-export default function AdminPanel({ onSettingsUpdated }) {
-  const [tab, setTab] = useState('products');
-  const [products, setProducts] = useState([]);
-  const [gallery, setGallery] = useState([]);
-  const [enquiries, setEnquiries] = useState([]);
-  const [settings, setSettings] = useState({});
-
-  const [newProduct, setNewProduct] = useState({
-    name: '', category: 'Granite', finish: 'Polished', size: '600x1200 mm',
-    usage_area: 'Living Room', price: 'Ask for price', image_url: '', description: '', is_featured: false
-  });
-  const [newProject, setNewProject] = useState({
-    title: '', type: 'Kitchen', location: '', image_url: '', description: ''
-  });
-
-  const loadAll = () => {
-    fetchApi('/products').then(setProducts).catch(() => {});
-    fetchApi('/gallery').then(setGallery).catch(() => {});
-    fetchApi('/enquiries').then(setEnquiries).catch(() => {});
-    fetchApi('/settings').then(setSettings).catch(() => {});
-  };
-
-  useEffect(() => { loadAll(); }, []);
-
-  const addProduct = async (e) => {
-    e.preventDefault();
-    await fetchApi('/products', { method: 'POST', body: JSON.stringify(newProduct) });
-    setNewProduct({ name: '', category: 'Granite', finish: 'Polished', size: '600x1200 mm', usage_area: 'Living Room', price: 'Ask for price', image_url: '', description: '', is_featured: false });
-    loadAll();
-  };
-
-  const deleteProduct = async (id) => {
-    await fetchApi(`/products/${id}`, { method: 'DELETE' });
-    loadAll();
-  };
-
-  const addProject = async (e) => {
-    e.preventDefault();
-    await fetchApi('/gallery', { method: 'POST', body: JSON.stringify(newProject) });
-    setNewProject({ title: '', type: 'Kitchen', location: '', image_url: '', description: '' });
-    loadAll();
-  };
-
-  const deleteProject = async (id) => {
-    await fetchApi(`/gallery/${id}`, { method: 'DELETE' });
-    loadAll();
-  };
-
-  const updateEnquiryStatus = async (id, status) => {
-    await fetchApi(`/enquiries/${id}`, { method: 'PUT', body: JSON.stringify({ status }) });
-    loadAll();
-  };
-
-  const saveSettings = async (e) => {
-    e.preventDefault();
-    await fetchApi('/settings', { method: 'PUT', body: JSON.stringify(settings) });
-    if (onSettingsUpdated) onSettingsUpdated();
-    alert('Site settings saved to Supabase!');
-  };
-
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
-      <div className="mb-8">
-        <h1 className="text-3xl font-extrabold text-brand-slate">Admin Panel</h1>
-        <p className="text-slate-500 mt-1">All changes sync live with your Node.js API & Supabase database</p>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {[
-          { id: 'products', label: 'Products', icon: Package },
-          { id: 'gallery', label: 'Gallery', icon: Image },
-          { id: 'enquiries', label: `Enquiries (${enquiries.length})`, icon: MessageSquare },
-          { id: 'settings', label: 'Site Settings', icon: Settings },
-        ].map(t => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
-              tab === t.id ? 'bg-brand-indigo text-white shadow' : 'bg-white border border-slate-200 text-brand-slate hover:border-brand-indigo'
-            }`}
-          >
-            <t.icon className="w-4 h-4" /> {t.label}
-          </button>
-        ))}
-      </div>
-
-      {/* PRODUCTS TAB */}
-      {tab === 'products' && (
-        <div className="space-y-8">
-          <form onSubmit={addProduct} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h2 className="font-bold text-lg flex items-center gap-2"><Plus className="w-5 h-5 text-brand-indigo" /> Add New Product</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <input required placeholder="Product Name" value={newProduct.name} onChange={e => setNewProduct({ ...newProduct, name: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <select value={newProduct.category} onChange={e => setNewProduct({ ...newProduct, category: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
-                <option>Granite</option><option>Tiles</option><option>Marble</option><option>Quartz</option><option>Adhesives</option>
-              </select>
-              <input placeholder="Size (e.g. 600x1200 mm)" value={newProduct.size} onChange={e => setNewProduct({ ...newProduct, size: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <input placeholder="Finish (Polished/Matte)" value={newProduct.finish} onChange={e => setNewProduct({ ...newProduct, finish: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <input placeholder="Usage Area" value={newProduct.usage_area} onChange={e => setNewProduct({ ...newProduct, usage_area: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <input placeholder="Price Range" value={newProduct.price} onChange={e => setNewProduct({ ...newProduct, price: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <input placeholder="Image URL" value={newProduct.image_url} onChange={e => setNewProduct({ ...newProduct, image_url: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm md:col-span-2" />
-              <label className="flex items-center gap-2 text-sm font-medium">
-                <input type="checkbox" checked={newProduct.is_featured} onChange={e => setNewProduct({ ...newProduct, is_featured: e.target.checked })} /> Feature on Home
-              </label>
-            </div>
-            <textarea rows={2} placeholder="Short description..." value={newProduct.description} onChange={e => setNewProduct({ ...newProduct, description: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-            <button type="submit" className="bg-brand-indigo text-white font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-brand-indigoDark">Add Product</button>
-          </form>
-
-          <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200">
-                <tr>
-                  <th className="p-4">Name</th><th className="p-4">Category</th><th className="p-4">Size</th><th className="p-4">Price</th><th className="p-4 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {products.map(p => (
-                  <tr key={p.id} className="border-b border-slate-100">
-                    <td className="p-4 font-semibold">{p.name}</td>
-                    <td className="p-4">{p.category}</td>
-                    <td className="p-4">{p.size}</td>
-                    <td className="p-4">{p.price}</td>
-                    <td className="p-4 text-right">
-                      <button onClick={() => deleteProduct(p.id)} className="text-red-500 hover:text-red-700"><Trash2 className="w-4 h-4 inline" /></button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* GALLERY TAB */}
-      {tab === 'gallery' && (
-        <div className="space-y-8">
-          <form onSubmit={addProject} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h2 className="font-bold text-lg flex items-center gap-2"><Plus className="w-5 h-5 text-brand-indigo" /> Add Project Photo</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <input required placeholder="Project Title" value={newProject.title} onChange={e => setNewProject({ ...newProject, title: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <select value={newProject.type} onChange={e => setNewProject({ ...newProject, type: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm">
-                <option>Kitchen</option><option>Flooring</option><option>Residential</option><option>Commercial</option><option>Bathroom</option>
-              </select>
-              <input placeholder="Location" value={newProject.location} onChange={e => setNewProject({ ...newProject, location: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-              <input required placeholder="Image URL" value={newProject.image_url} onChange={e => setNewProject({ ...newProject, image_url: e.target.value })} className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm md:col-span-3" />
-            </div>
-            <button type="submit" className="bg-brand-indigo text-white font-semibold px-5 py-2.5 rounded-lg text-sm">Add to Gallery</button>
-          </form>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {gallery.map(g => (
-              <div key={g.id} className="bg-white rounded-xl overflow-hidden border border-slate-200 flex items-center justify-between p-3 gap-3">
-                <div className="flex items-center gap-3">
-                  <img src={g.image_url} alt={g.title} className="w-16 h-16 rounded-lg object-cover" />
-                  <div>
-                    <div className="font-bold text-sm">{g.title}</div>
-                    <div className="text-xs text-slate-500">{g.type} • {g.location}</div>
-                  </div>
-                </div>
-                <button onClick={() => deleteProject(g.id)} className="text-red-500 p-2"><Trash2 className="w-4 h-4" /></button>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ENQUIRIES TAB */}
-      {tab === 'enquiries' && (
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 border-b border-slate-200">
-              <tr>
-                <th className="p-4">Customer</th><th className="p-4">Phone</th><th className="p-4">Type</th><th className="p-4">Area</th><th className="p-4">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {enquiries.map(eq => (
-                <tr key={eq.id} className="border-b border-slate-100">
-                  <td className="p-4 font-semibold">{eq.name}</td>
-                  <td className="p-4">{eq.phone}</td>
-                  <td className="p-4">{eq.product_type}</td>
-                  <td className="p-4">{eq.area_sqft || '-'}</td>
-                  <td className="p-4">
-                    <select value={eq.status} onChange={e => updateEnquiryStatus(eq.id, e.target.value)} className="px-2 py-1 rounded border border-slate-300 text-xs">
-                      <option>New</option><option>Contacted</option><option>Quoted</option><option>Closed</option>
-                    </select>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {/* SETTINGS TAB */}
-      {tab === 'settings' && (
-        <form onSubmit={saveSettings} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 max-w-2xl">
-          <h2 className="font-bold text-lg">Showroom & Hero Settings</h2>
-          <input placeholder="Business Name" value={settings.business_name || ''} onChange={e => setSettings({ ...settings, business_name: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <input placeholder="Phone" value={settings.phone || ''} onChange={e => setSettings({ ...settings, phone: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <input placeholder="WhatsApp Number (with 91)" value={settings.whatsapp || ''} onChange={e => setSettings({ ...settings, whatsapp: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <input placeholder="Email" value={settings.email || ''} onChange={e => setSettings({ ...settings, email: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <input placeholder="Address" value={settings.address || ''} onChange={e => setSettings({ ...settings, address: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <input placeholder="Hero Title" value={settings.hero_title || ''} onChange={e => setSettings({ ...settings, hero_title: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <textarea rows={2} placeholder="Hero Subtitle" value={settings.hero_subtitle || ''} onChange={e => setSettings({ ...settings, hero_subtitle: e.target.value })} className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm" />
-          <button type="submit" className="bg-brand-indigo text-white font-semibold px-6 py-2.5 rounded-lg text-sm">Save Settings</button>
-        </form>
-      )}
-    </div>
-  );
+const blankProduct={name:'',category:'Granite',finish:'Polished',size:'600x1200 mm',usage_area:'Living Room',price:'Ask for price',image_url:'',description:'',is_featured:false};
+const blankProject={title:'',type:'Kitchen',location:'',image_url:'',description:''};
+const defaultStages=[
+ {kicker:'01 / 06 — Bare Structure',title:'A beautiful space begins with a vision.',description:'Explore premium tiles, granite and surfaces selected for your home.',rail:'Explore',image:''},
+ {kicker:'02 / 06 — Foundation',title:'The right foundation for every room.',description:'Discover finishes, colours and sizes to bring your ideas to life.',rail:'Design',image:''},
+ {kicker:'03 / 06 — Signature Surfaces',title:'Details that make a lasting impression.',description:'Find the perfect surface for kitchens, floors and walls.',rail:'Surfaces',image:''},
+ {kicker:'04 / 06 — Craftsmanship',title:'Quality you can see and feel.',description:'Carefully selected materials and dependable guidance.',rail:'Quality',image:''},
+ {kicker:'05 / 06 — The Finishing Touch',title:'Make every corner feel like yours.',description:'Bring the whole look together with thoughtful details.',rail:'Details',image:''},
+ {kicker:'06 / 06 — Complete',title:'Your dream space starts here.',description:'Talk to our team and take the next step with confidence.',rail:'Complete',image:''}
+];
+const sections=[['home','Home',Home],['products','Products',Package],['gallery','Gallery',Images],['about','About',UserRound],['enquiries','Enquiries',MessageSquare]];
+export default function AdminPanel({onSettingsUpdated}){
+ const [session,setSession]=useState(null);const [authLoading,setAuthLoading]=useState(true);const [mode,setMode]=useState('signin');const [email,setEmail]=useState(ADMIN_EMAIL);const [password,setPassword]=useState('');const [tab,setTab]=useState('home');
+ const [products,setProducts]=useState([]);const [gallery,setGallery]=useState([]);const [enquiries,setEnquiries]=useState([]);const [settings,setSettings]=useState({});
+ const [product,setProduct]=useState(blankProduct);const [project,setProject]=useState(blankProject);const [editingProduct,setEditingProduct]=useState(null);const [stages,setStages]=useState(defaultStages);
+ const [busy,setBusy]=useState(false);const [notice,setNotice]=useState('');const [error,setError]=useState('');
+ const token=session?.access_token;
+ useEffect(()=>{if(!supabase){setAuthLoading(false);setError('Supabase configuration is missing.');return;}supabase.auth.getSession().then(({data})=>{setSession(data.session);setAuthLoading(false);});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
+ const api=(path,options={})=>fetchApi(path,{...options,accessToken:token});
+ const load=async()=>{if(!token)return;setError('');try{const [p,g,s,e]=await Promise.all([api('/products'),api('/gallery'),api('/settings'),api('/enquiries')]);setProducts(p||[]);setGallery(g||[]);setSettings(s||{});setEnquiries(e||[]);if(Array.isArray(s?.hero_stages)&&s.hero_stages.length)setStages(s.hero_stages);}catch(e){setError(e.message);}};
+ useEffect(()=>{load();},[token]);
+ const signIn=async(e)=>{e.preventDefault();setBusy(true);setError('');try{if(email.trim().toLowerCase()!==ADMIN_EMAIL)throw new Error('This email is not authorized for administrator access.');const {data,error}=await supabase.auth.signInWithPassword({email:ADMIN_EMAIL,password});if(error)throw error;if(data.user?.email?.toLowerCase()!==ADMIN_EMAIL){await supabase.auth.signOut();throw new Error('Administrator access denied.');}setNotice('Signed in successfully.');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ const signUp=async(e)=>{e.preventDefault();setBusy(true);setError('');try{if(email.trim().toLowerCase()!==ADMIN_EMAIL)throw new Error('Only the authorized administrator email can register.');const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password,options:{emailRedirectTo:window.location.origin+'/admin'}});if(error)throw error;setNotice(data.session?'Account created. You are signed in.':'Check your email for the Supabase confirmation link, then return here to sign in.');setMode('signin');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ const upload=async(file,folder)=>{if(!file)return '';return uploadSiteImage(file,folder);};
+ const saveProduct=async(e)=>{e.preventDefault();setBusy(true);setError('');try{if(editingProduct)await api('/products/'+editingProduct,{method:'PUT',body:JSON.stringify(product)});else await api('/products',{method:'POST',body:JSON.stringify(product)});setProduct(blankProduct);setEditingProduct(null);await load();setNotice('Product saved.');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ const editProduct=p=>{setEditingProduct(p.id);setProduct({...blankProduct,...p});window.scrollTo({top:0,behavior:'smooth'});};
+ const saveProject=async(e)=>{e.preventDefault();setBusy(true);setError('');try{await api('/gallery',{method:'POST',body:JSON.stringify(project)});setProject(blankProject);await load();setNotice('Gallery project added.');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ const saveSettings=async(e)=>{e.preventDefault();setBusy(true);setError('');try{const updated=await api('/settings',{method:'PUT',body:JSON.stringify({...settings,hero_stages:stages})});setSettings(updated);onSettingsUpdated?.();setNotice('Website content updated.');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ const signOut=async()=>{await supabase.auth.signOut();setSession(null);};
+ const uploadField=async(file,key,folder)=>{try{setBusy(true);const url=await upload(file,folder);setSettings(s=>({...s,[key]:url}));setNotice('Image uploaded. Save changes to publish it.');}catch(e){setError(e.message);}finally{setBusy(false);}};
+ if(authLoading)return <div className="min-h-screen grid place-items-center bg-slate-950 text-white">Loading secure admin…</div>;
+ if(!session)return <div className="min-h-screen grid place-items-center bg-[radial-gradient(ellipse_at_top,_#312e81,_#0f172a_55%)] p-5"><form onSubmit={mode==='signup'?signUp:signIn} className="w-full max-w-md glass-panel p-8 text-white"><p className="text-xs uppercase tracking-[.3em] text-indigo-200">Sri Arunachala Tiles</p><h1 className="text-3xl font-bold mt-3">Admin {mode==='signup'?'registration':'sign in'}</h1><p className="text-sm text-slate-300 mt-2">Private content management dashboard</p><label className="block text-sm mt-7 mb-2">Administrator email</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} className="glass-input w-full" /><label className="block text-sm mt-4 mb-2">Password</label><input type="password" required minLength={10} value={password} onChange={e=>setPassword(e.target.value)} className="glass-input w-full" placeholder="Use a new strong password"/>{error&&<p className="text-red-300 text-sm mt-4">{error}</p>}{notice&&<p className="text-emerald-200 text-sm mt-4">{notice}</p>}<button disabled={busy} className="glass-button glass-button-primary w-full mt-6 py-3">{busy?'Please wait…':mode==='signup'?'Create administrator account':'Sign in'}</button><button type="button" onClick={()=>{setMode(mode==='signup'?'signin':'signup');setError('');}} className="w-full text-sm text-indigo-200 mt-5 underline">{mode==='signup'?'Already registered? Sign in':'First time? Create your admin account'}</button><Link to="/" className="block text-center text-sm text-slate-300 mt-6">← Back to website</Link></form></div>;
+ return <div className="min-h-screen bg-slate-950 text-slate-100"><aside className="fixed inset-y-0 left-0 w-64 hidden lg:flex flex-col border-r border-white/10 bg-slate-900/70 backdrop-blur-2xl p-5"><div className="text-lg font-bold">ARUNACHALA <span className="block text-xs tracking-[.25em] text-indigo-300">ADMIN STUDIO</span></div><nav className="mt-10 space-y-2">{sections.map(([id,label,Icon])=><button key={id} onClick={()=>setTab(id)} className={tab===id?'admin-nav active':'admin-nav'}><Icon size={18}/>{label}</button>)}</nav><div className="mt-auto space-y-3"><a href="/" className="admin-nav"><ExternalLink size={18}/>View website</a><button onClick={signOut} className="admin-nav"><LogOut size={18}/>Sign out</button><p className="text-xs text-slate-500 break-all">{session.user.email}</p></div></aside>
+ <main className="lg:ml-64 p-5 md:p-9 max-w-7xl"><div className="flex flex-wrap items-center justify-between gap-4 mb-8"><div><p className="text-xs tracking-[.3em] uppercase text-indigo-300">Content management</p><h1 className="text-3xl font-bold mt-2">{sections.find(s=>s[0]===tab)?.[1]||'Dashboard'}</h1></div><button onClick={signOut} className="glass-button px-4 py-2 lg:hidden"><LogOut size={16}/> Sign out</button></div>
+ <div className="flex lg:hidden gap-2 overflow-x-auto pb-4 mb-5">{sections.map(([id,label])=><button key={id} onClick={()=>setTab(id)} className={tab===id?'glass-button glass-button-primary px-4 py-2 whitespace-nowrap':'glass-button px-4 py-2 whitespace-nowrap'}>{label}</button>)}</div>
+ {error&&<div className="mb-5 p-4 rounded-xl bg-red-500/10 border border-red-300/20 text-red-200">{error}</div>}{notice&&<div className="mb-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-300/20 text-emerald-200">{notice}</div>}
+ {tab==='home'&&<form onSubmit={saveSettings} className="space-y-6"><section className="glass-panel p-6"><h2 className="text-xl font-semibold">Hero banner content</h2><p className="text-sm text-slate-400 mt-1">Your AI Studio reference uses six scroll-controlled stages. Edit their text and imagery below.</p><label className="field-label">Main headline</label><input className="glass-input w-full" value={settings.hero_title||''} onChange={e=>setSettings({...settings,hero_title:e.target.value})}/><label className="field-label">Supporting text</label><textarea className="glass-input w-full" rows="3" value={settings.hero_subtitle||''} onChange={e=>setSettings({...settings,hero_subtitle:e.target.value})}/><label className="field-label">Fallback / primary hero image</label><input type="file" accept="image/*" className="glass-input w-full" onChange={e=>uploadField(e.target.files?.[0],'hero_image_url','hero')}/>{settings.hero_image_url&&<img src={settings.hero_image_url} className="mt-3 h-36 w-full object-cover rounded-xl" alt="Hero preview"/>}</section>
+ <section className="glass-panel p-6"><h2 className="text-xl font-semibold">Six scroll animation stages</h2><div className="grid md:grid-cols-2 gap-4 mt-5">{stages.map((stage,i)=><div key={i} className="rounded-xl border border-white/10 bg-white/5 p-4"><p className="text-xs uppercase tracking-widest text-indigo-300 mb-3">Stage {String(i+1).padStart(2,'0')}</p>{[['kicker','Stage label'],['title','Headline'],['description','Description'],['rail','Progress label']].map(([key,label])=><label key={key} className="block text-xs text-slate-400 mt-2">{label}<input className="glass-input w-full mt-1" value={stage[key]||''} onChange={e=>setStages(a=>a.map((v,j)=>j===i?{...v,[key]:e.target.value}:v))}/></label>)}<label className="block text-xs text-slate-400 mt-3">Stage image<input type="file" accept="image/*" className="glass-input w-full mt-1" onChange={async e=>{try{const url=await upload(e.target.files?.[0],'hero-stages');setStages(a=>a.map((v,j)=>j===i?{...v,image:url}:v));}catch(err){setError(err.message);}}}/></label>{stage.image&&<img src={stage.image} alt="" className="w-full h-28 object-cover rounded-lg mt-2"/>}</div>)}</div></section>
+ <section className="glass-panel p-6"><h2 className="text-xl font-semibold">Showroom & WhatsApp</h2><div className="grid md:grid-cols-2 gap-4">{[['business_name','Business name'],['phone','Phone number'],['whatsapp','WhatsApp number with country code'],['email','Email'],['address','Address'],['working_hours','Working hours']].map(([key,label])=><label key={key} className="text-sm text-slate-300">{label}<input className="glass-input w-full mt-1" value={settings[key]||''} onChange={e=>setSettings({...settings,[key]:e.target.value})}/></label>)}</div></section><button disabled={busy} className="glass-button glass-button-primary px-7 py-3"><Save size={18}/> Save Home page</button></form>}
+ {tab==='products'&&<div className="space-y-6"><form onSubmit={saveProduct} className="glass-panel p-6"><h2 className="text-xl font-semibold mb-4">{editingProduct?'Edit product':'Add product'}</h2><div className="grid md:grid-cols-2 gap-4">{[['name','Product name'],['category','Category'],['size','Size'],['finish','Finish'],['usage_area','Usage area'],['price','Price / price range'],['brand','Brand'],['color','Colour']].map(([key,label])=><label key={key} className="text-sm text-slate-300">{label}<input className="glass-input w-full mt-1" value={product[key]||''} onChange={e=>setProduct({...product,[key]:e.target.value})}/></label>)}</div><label className="field-label">Description</label><textarea rows="3" className="glass-input w-full" value={product.description} onChange={e=>setProduct({...product,description:e.target.value})}/><label className="field-label">Product image</label><input type="file" accept="image/*" className="glass-input w-full" onChange={async e=>{try{const url=await upload(e.target.files?.[0],'products');setProduct(p=>({...p,image_url:url}));}catch(err){setError(err.message);}}}/>{product.image_url&&<img src={product.image_url} alt="Product preview" className="w-36 h-28 object-cover rounded-xl mt-3"/>}<label className="flex gap-2 mt-4 text-sm"><input type="checkbox" checked={!!product.is_featured} onChange={e=>setProduct({...product,is_featured:e.target.checked})}/> Feature on home page</label><div className="flex gap-3 mt-5"><button disabled={busy} className="glass-button glass-button-primary px-5 py-3"><Plus size={17}/> {editingProduct?'Save product':'Add product'}</button>{editingProduct&&<button type="button" onClick={()=>{setEditingProduct(null);setProduct(blankProduct);}} className="glass-button px-5">Cancel</button>}</div></form><div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{products.map(p=><article key={p.id} className="glass-panel overflow-hidden">{p.image_url&&<img src={p.image_url} alt={p.name} className="w-full h-40 object-cover"/>}<div className="p-4"><h3 className="font-semibold">{p.name}</h3><p className="text-sm text-slate-400">{p.category} · {p.size} · {p.price}</p><div className="flex gap-2 mt-4"><button onClick={()=>editProduct(p)} className="glass-button px-3 py-2 text-sm">Edit</button><button onClick={async()=>{if(confirm('Delete this product?')){await api('/products/'+p.id,{method:'DELETE'});load();}}} className="glass-button px-3 py-2 text-sm text-red-200"><Trash2 size={15}/></button></div></div></article>)}</div></div>}
+ {tab==='gallery'&&<div className="space-y-6"><form onSubmit={saveProject} className="glass-panel p-6"><h2 className="text-xl font-semibold mb-4">Add client project / previous work</h2><div className="grid md:grid-cols-2 gap-4">{[['title','Project title'],['type','Project type'],['location','Location']].map(([key,label])=><label key={key} className="text-sm text-slate-300">{label}<input required={key==='title'} className="glass-input w-full mt-1" value={project[key]} onChange={e=>setProject({...project,[key]:e.target.value})}/></label>)}</div><label className="field-label">Project description</label><textarea className="glass-input w-full" rows="2" value={project.description} onChange={e=>setProject({...project,description:e.target.value})}/><label className="field-label">Project photo</label><input type="file" accept="image/*" required={!project.image_url} className="glass-input w-full" onChange={async e=>{try{const url=await upload(e.target.files?.[0],'gallery');setProject(p=>({...p,image_url:url}));}catch(err){setError(err.message);}}}/>{project.image_url&&<img src={project.image_url} alt="Project preview" className="w-48 h-32 object-cover rounded-xl mt-3"/>}<button disabled={busy} className="glass-button glass-button-primary mt-5 px-5 py-3"><Plus size={17}/> Add to gallery</button></form><div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">{gallery.map(g=><article key={g.id} className="glass-panel overflow-hidden"><img src={g.image_url} alt={g.title} className="w-full h-44 object-cover"/><div className="p-4 flex justify-between gap-3"><div><h3 className="font-semibold">{g.title}</h3><p className="text-sm text-slate-400">{g.type} · {g.location}</p></div><button onClick={async()=>{if(confirm('Delete this gallery item?')){await api('/gallery/'+g.id,{method:'DELETE'});load();}}} className="glass-button px-3 h-10 text-red-200"><Trash2 size={16}/></button></div></article>)}</div></div>}
+ {tab==='about'&&<form onSubmit={saveSettings} className="glass-panel p-6 max-w-3xl space-y-3"><h2 className="text-xl font-semibold">About the company & founder</h2>{[['about_title','About page heading'],['about_description','Company description'],['founder_name','Founder name'],['founder_title','Founder role / title'],['founder_bio','Founder biography']].map(([key,label])=><label key={key} className="block text-sm text-slate-300">{label}{key.includes('description')||key.includes('bio')?<textarea rows="4" className="glass-input w-full mt-1" value={settings[key]||''} onChange={e=>setSettings({...settings,[key]:e.target.value})}/>:<input className="glass-input w-full mt-1" value={settings[key]||''} onChange={e=>setSettings({...settings,[key]:e.target.value})}/>}</label>)}<label className="field-label">Founder photo</label><input type="file" accept="image/*" className="glass-input w-full" onChange={e=>uploadField(e.target.files?.[0],'founder_image_url','about')}/>{settings.founder_image_url&&<img src={settings.founder_image_url} alt="Founder preview" className="w-40 h-40 object-cover rounded-2xl"/>}<button disabled={busy} className="glass-button glass-button-primary px-6 py-3 mt-4"><Save size={17}/> Save About page</button></form>}
+ {tab==='enquiries'&&<div className="glass-panel overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-white/10 text-slate-400"><th className="p-4">Customer</th><th className="p-4">Phone</th><th className="p-4">Requirement</th><th className="p-4">Area</th><th className="p-4">Status</th></tr></thead><tbody>{enquiries.map(q=><tr key={q.id} className="border-b border-white/5"><td className="p-4">{q.name}</td><td className="p-4">{q.phone}</td><td className="p-4">{q.product_type}</td><td className="p-4">{q.area_sqft||'—'}</td><td className="p-4"><select className="glass-input" value={q.status||'New'} onChange={async e=>{await api('/enquiries/'+q.id,{method:'PUT',body:JSON.stringify({status:e.target.value})});load();}}><option>New</option><option>Contacted</option><option>Quoted</option><option>Closed</option></select></td></tr>)}</tbody></table></div>}
+ </main></div>;
 }
