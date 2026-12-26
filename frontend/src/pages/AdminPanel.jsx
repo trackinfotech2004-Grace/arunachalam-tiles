@@ -7,12 +7,12 @@ import {supabase,ADMIN_EMAIL,uploadSiteImage,uploadSiteMedia} from '../lib/supab
 const blankProduct={name:'',category:'Granite',finish:'Polished',size:'600x1200 mm',usage_area:'Living Room',price:'Ask for price',image_url:'',description:'',stock_status:'in_stock',is_featured:false};
 const blankProject={title:'',type:'Kitchen',location:'',image_url:'',description:''};
 const defaultStages=[
- {kicker:'01 / 06 — Bare Structure',title:'A beautiful space begins with a vision.',description:'Explore premium tiles, granite and surfaces selected for your home.',rail:'Explore',image:''},
- {kicker:'02 / 06 — Foundation',title:'The right foundation for every room.',description:'Discover finishes, colours and sizes to bring your ideas to life.',rail:'Design',image:''},
- {kicker:'03 / 06 — Signature Surfaces',title:'Details that make a lasting impression.',description:'Find the perfect surface for kitchens, floors and walls.',rail:'Surfaces',image:''},
- {kicker:'04 / 06 — Craftsmanship',title:'Quality you can see and feel.',description:'Carefully selected materials and dependable guidance.',rail:'Quality',image:''},
- {kicker:'05 / 06 — The Finishing Touch',title:'Make every corner feel like yours.',description:'Bring the whole look together with thoughtful details.',rail:'Details',image:''},
- {kicker:'06 / 06 — Complete',title:'Your dream space starts here.',description:'Talk to our team and take the next step with confidence.',rail:'Complete',image:''}
+ {kicker:'01 / 06 — Bare Structure',title:'Every great bathroom starts with a blank canvas.',description:'The existing room, stripped back and ready for a complete transformation.',rail:'Before',image:''},
+ {kicker:'02 / 06 — Foundation Stone',title:'The first tiles set the foundation.',description:'Large-format cream marble forms the floor and shower envelope, framed with a deep red border.',rail:'Floor',image:''},
+ {kicker:'03 / 06 — Feature Slabs',title:'Bring the walls to life with natural stone.',description:'Book-matched Rosso marble slabs clad the walls, creating a bold, continuous finish.',rail:'Walls',image:''},
+ {kicker:'04 / 06 — Glass & Brass',title:'Precision in every fixture and finish.',description:'Frameless shower glass, recessed niches and brushed brass fittings take shape.',rail:'Shower',image:''},
+ {kicker:'05 / 06 — Architectural Lighting',title:'The finishing details make the room.',description:'A floating stone vanity, warm LED mirror lighting and carefully crafted details complete the design.',rail:'Vanity',image:''},
+ {kicker:'06 / 06 — Complete',title:'A finished space, made to last.',description:'Waterproofed, heated and finished with enduring craftsmanship. Ready for the first long soak.',rail:'Complete',image:''}
 ];
 const sections=[['home','Home',Home],['products','Products',Package],['gallery','Gallery',Images],['about','About',UserRound],['enquiries','Enquiries',MessageSquare]];
 export default function AdminPanel({onSettingsUpdated}){
