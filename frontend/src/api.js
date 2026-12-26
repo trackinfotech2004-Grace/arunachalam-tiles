@@ -5,7 +5,8 @@ export async function fetchApi(endpoint,options={}){
  const method=(options.method||'GET').toUpperCase();
  const body=options.body?JSON.parse(options.body):{};
  const url=new URL(endpoint,'https://local.invalid');
- const path=url.pathname.replace(/^\\/api/,'').replace(/^\\//,'').split('/').filter(Boolean);
+ const cleanPath=url.pathname.startsWith('/api/')?url.pathname.slice(5):url.pathname.slice(1);
+ const path=cleanPath.split('/').filter(Boolean);
  const [resource,id]=path;
  let query,result;
  if(resource==='products'){
