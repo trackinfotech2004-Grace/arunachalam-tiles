@@ -294,3 +294,16 @@ button.unstyled:focus-visible{outline:2px solid #c4b5fd!important;outline-offset
  .hero-scroll-section .hero-copy>p:not(:first-child){font-size:14px!important}
 }
 @media(min-width:768px) and (max-width:1024px){.site-header nav{gap:0!important}}
+
+
+/* Final typography hierarchy and accessible footer density. */
+.font-serif{font-family:"Playfair Display",Georgia,serif}
+section h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;font-weight:750;letter-spacing:-.025em}
+@media(max-width:480px){
+ section h2{font-size:clamp(1.45rem,6vw,1.75rem);line-height:1.2}
+ footer p,footer li,footer a{font-size:13px}
+ .footer-nav-link{min-height:42px}
+ .footer-hours{white-space:nowrap;font-size:13px}
+ .hero-scroll-section .hero-copy p:first-child,.showcase-carousel-eyebrow{font-size:12px!important}
+ .product-card-title,.popular-product-specs{font-size:13px!important}
+}
