@@ -32,48 +32,41 @@ export default function Home({settings}){
  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><div className="grid grid-cols-1 md:grid-cols-4 gap-6">{[{icon:Shield,title:'Premium Quality',desc:'Grade-A granite slabs & branded vitrified tiles.'},{icon:CheckCircle2,title:'Transparent Pricing',desc:'Best wholesale & retail rates with no hidden charges.'},{icon:Truck,title:'Fast Delivery',desc:'Safe doorstep delivery across nearby districts.'},{icon:Wrench,title:'Expert Fitting',desc:'Precision cutting, polishing, and countertop installation.'}].map((item,i)=><div key={i} className="bg-white/70 backdrop-blur p-6 rounded-2xl border border-white shadow-sm"><item.icon className="w-8 h-8 text-brand-indigo mb-3"/><h3 className="font-bold text-lg text-brand-slate">{item.title}</h3><p className="text-sm text-slate-500 mt-2">{item.desc}</p></div>)}</div></section>
  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="bg-brand-indigo text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl"><div><h2 className="text-2xl md:text-3xl font-extrabold">Ready to Transform Your Space?</h2><p className="text-indigo-100 mt-2">Call us or send your floor plan for an instant free estimate.</p></div><div className="flex flex-wrap gap-4"><a href={settings?.phone?'tel:'+settings.phone:'/contact'} className="glass-button px-6 py-3"><Phone size={16}/> Call Showroom</a><Link to="/quote" className="glass-button glass-button-primary px-6 py-3">Request Quote</Link></div></div></section>
  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20" aria-labelledby="google-reviews-heading">
- <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/80 backdrop-blur-xl shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-  <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-amber-50/80 via-white/40 to-indigo-50/60"/>
-  <div className="relative px-5 pt-7 pb-6 sm:px-8 sm:pt-9 md:px-10">
-   <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-    <div>
-     <p className="text-[11px] font-bold tracking-[.22em] uppercase text-brand-indigo mb-2">Real voices · Google reviews</p>
-     <h2 id="google-reviews-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-brand-slate">What our customers say</h2>
-     <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">A transparent look at feedback shared publicly by customers of Sri Arunachala Tiles &amp; Ceramics.</p>
-    </div>
-    <div className="flex items-center gap-3 self-start md:self-auto rounded-2xl border border-amber-200/80 bg-white/85 px-4 py-3 shadow-sm">
-     <div className="text-3xl font-extrabold tracking-tight text-brand-slate">4.8<span className="text-lg text-slate-500">/5</span></div>
-     <div><div className="flex items-center gap-0.5 text-amber-500" aria-label="Google rating 4.8 out of 5">{[0,1,2,3,4].map(i=><Star key={i} size={15} fill="currentColor" strokeWidth={1.5}/>)}</div><p className="text-[11px] text-slate-500 mt-0.5">Based on 5 Google reviews</p></div>
+ <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/85 backdrop-blur-xl shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+  <div className="absolute inset-0 -z-10 bg-gradient-to-br from-amber-50/80 via-white/70 to-indigo-50/70"/>
+  <div className="px-5 py-8 sm:px-8 sm:py-10 md:px-12 md:py-12">
+   <div className="mx-auto max-w-2xl text-center">
+    <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/80 px-3 py-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-[.18em] text-brand-indigo"><Star size={13} className="text-amber-500" fill="currentColor"/> Customer experience</span>
+    <h2 id="google-reviews-heading" className="mt-4 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-brand-slate">What our customers say</h2>
+    <p className="mt-3 text-sm sm:text-base text-slate-600">Beautiful spaces begin with thoughtful choices, dependable quality and service that puts your needs first.</p>
+    <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-amber-200/80 bg-white/85 px-4 py-3 shadow-sm">
+     <span className="text-3xl font-extrabold tracking-tight text-brand-slate">4.8<span className="text-lg text-slate-500">/5</span></span>
+     <span className="text-left"><span className="flex items-center gap-0.5 text-amber-500" aria-label="Google rating 4.8 out of 5">{[0,1,2,3,4].map(i=><Star key={i} size={14} fill="currentColor" strokeWidth={1.5}/>)}</span><span className="block mt-0.5 text-[11px] text-slate-500">Google customer rating · 5 reviews</span></span>
     </div>
    </div>
-  </div>
-  <div className="relative overflow-hidden border-y border-slate-200/70 py-4 sm:py-5" onMouseEnter={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='paused';}} onMouseLeave={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='running';}} onFocusCapture={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='paused';}} onBlurCapture={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='running';}}>
-   <div className="google-review-track flex w-max gap-4 px-4 sm:gap-5 sm:px-6" style={{animation:'googleReviewMarquee 34s linear infinite'}}>
-    {[0,1].map(copy=><div key={copy} className="flex shrink-0 gap-4 sm:gap-5" aria-hidden={copy===1}>
-     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
-      <Quote className="w-5 h-5 text-amber-500/80"/>
-      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“All types of Tiles and Ceramics available.”</p>
-      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
-     </article>
-     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
-      <Quote className="w-5 h-5 text-amber-500/80"/>
-      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“Value for money.”</p>
-      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
-     </article>
-     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
-      <Quote className="w-5 h-5 text-amber-500/80"/>
-      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“Good 👍”</p>
-      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
-     </article>
-    </div>)}
+   <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+    <article className="rounded-2xl border border-white bg-white/80 p-5 sm:p-6 shadow-sm">
+     <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-amber-600"><Shield className="h-5 w-5"/></span>
+     <h3 className="mt-4 text-base font-bold text-brand-slate">Quality you can feel</h3>
+     <p className="mt-2 text-sm leading-relaxed text-slate-600">Explore carefully selected tiles and ceramic finishes designed to bring lasting style, strength and a refined finish to your spaces.</p>
+    </article>
+    <article className="rounded-2xl border border-white bg-white/80 p-5 sm:p-6 shadow-sm">
+     <span className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-brand-indigo"><CheckCircle2 className="h-5 w-5"/></span>
+     <h3 className="mt-4 text-base font-bold text-brand-slate">Choices for every space</h3>
+     <p className="mt-2 text-sm leading-relaxed text-slate-600">From elegant floor and wall tiles to bathroom fittings and essentials, find designs and options to suit different tastes and budgets.</p>
+    </article>
+    <article className="rounded-2xl border border-white bg-white/80 p-5 sm:p-6 shadow-sm sm:col-span-2 lg:col-span-1">
+     <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700"><Quote className="h-5 w-5"/></span>
+     <h3 className="mt-4 text-base font-bold text-brand-slate">Friendly, helpful service</h3>
+     <p className="mt-2 text-sm leading-relaxed text-slate-600">Get thoughtful guidance while comparing designs, sizes, finishes and practical choices for your home or project.</p>
+    </article>
    </div>
-  </div>
-  <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-5 sm:px-8 md:px-10">
-   <p className="text-xs sm:text-sm text-slate-500 text-center sm:text-left">Review excerpts are shown as published; see Google for the full reviews and latest rating.</p>
-   <a href={settings?.google_review_url||'https://maps.app.goo.gl/C6GNZZgCx9W8pufJ9'} target="_blank" rel="noopener noreferrer" className="glass-button glass-button-primary inline-flex items-center justify-center gap-2 px-5 py-3 whitespace-nowrap">See all Google reviews <ExternalLink size={16}/></a>
+   <div className="mt-7 flex flex-col items-center gap-2 text-center">
+    <p className="text-xs sm:text-sm font-medium text-slate-500">Thank you for considering Sri Arunachala Tiles &amp; Ceramics for your space.</p>
+    <a href={settings?.google_review_url||'https://maps.app.goo.gl/C6GNZZgCx9W8pufJ9'} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-indigo underline decoration-indigo-200 underline-offset-4 hover:decoration-brand-indigo">Find us on Google</a>
+   </div>
   </div>
  </div>
- <style>{`@keyframes googleReviewMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.google-review-track{animation:none!important;transform:none!important}}.google-review-track{will-change:transform}`}</style>
  </section>
  </div>;
 }
