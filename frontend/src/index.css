@@ -72,3 +72,11 @@ header nav>div>div[class*="absolute"] h2{color:#172033}
 @media(max-width:1023px){
  .nav-menu-trigger{width:100%;justify-content:space-between}
 }
+
+
+/* Consistent desktop header controls: every navigation action has a visible, polished state. */
+.nav-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.625rem .85rem;border:1px solid transparent;border-radius:12px;color:#334155;font-size:.875rem;font-weight:650;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.nav-link:hover,.nav-link.active{color:#4338ca;background:#eef2ff;border-color:#e0e7ff}
+.nav-menu-trigger{min-height:42px}
+.nav-menu-trigger.active{color:#4338ca;background:#eef2ff;border-color:#e0e7ff!important}
+@media(max-width:1279px) and (min-width:1024px){header nav{gap:0!important}header nav .nav-link,header nav .nav-menu-trigger{padding-left:.55rem;padding-right:.55rem;font-size:.8rem}}
