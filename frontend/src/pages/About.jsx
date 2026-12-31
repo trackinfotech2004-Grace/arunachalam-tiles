@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Compass, HeartHandshake, Layers3, MapPin, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { ArrowRight, HeartHandshake, Layers3, MapPin, ShieldCheck } from 'lucide-react';
 import { fetchApi } from '../api';
 
 const approach = [
@@ -42,7 +42,7 @@ export default function About() {
 
       <nav aria-label="About page sections" className="sticky top-[68px] z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl md:top-[76px]">
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 text-xs font-semibold sm:px-6 md:justify-center md:gap-4">
-          {[['overview','Overview'],['story','Our approach'],['founder','Founder'],['quality','Quality & choice'],['visit','Visit showroom']].map(([id,label]) => <a key={id} href={'#'+id} className="shrink-0 rounded-full px-3 py-2 text-slate-600 transition hover:bg-indigo-50 hover:text-brand-indigo">{label}</a>)}
+          {[['overview','Overview'],['story','Our approach'],...(hasFounder ? [['founder','Founder']] : []),['quality','Quality & choice'],['visit','Visit showroom']].map(([id,label]) => <a key={id} href={'#'+id} className="shrink-0 rounded-full px-3 py-2 text-slate-600 transition hover:bg-indigo-50 hover:text-brand-indigo">{label}</a>)}
         </div>
       </nav>
 
