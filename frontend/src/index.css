@@ -217,10 +217,6 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
  .mobile-product-search+.relative{flex:0 0 auto;min-width:112px}
  .mobile-product-search+.relative>button{width:auto!important;min-width:112px!important;min-height:44px!important;padding:0 13px!important;border-radius:999px!important;white-space:nowrap!important;flex-wrap:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
  .mobile-product-search+.relative>button span{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
- header .xl\\:hidden{border-radius:16px!important}
- header .xl\\:hidden.max-h-\\[calc\\(100svh-68px\\)\\] a,header .xl\\:hidden.max-h-\\[calc\\(100svh-68px\\)\\] section>button{border-radius:14px!important}
- header .xl\\:hidden.max-h-\\[calc\\(100svh-68px\\)\\] section>button{min-height:48px!important}
- header .xl\\:hidden.max-h-\\[calc\\(100svh-68px\\)\\] a.glass-button{border-radius:16px!important}
  .mobile-contact-actions a{border-radius:16px!important;min-height:48px!important}
  .mobile-bottom-nav-item{border-radius:15px!important}
 }
@@ -307,3 +303,5 @@ section h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;font-weight:750;le
  .hero-scroll-section .hero-copy p:first-child,.showcase-carousel-eyebrow{font-size:12px!important}
  .product-card-title,.popular-product-specs{font-size:13px!important}
 }
+
+@media(max-width:767px){.mobile-menu-panel{border-radius:0 0 18px 18px}.mobile-menu-panel a,.mobile-menu-panel section>button{border-radius:14px!important}.mobile-menu-panel section>button{min-height:48px!important}.mobile-menu-panel a.glass-button{border-radius:16px!important}}
