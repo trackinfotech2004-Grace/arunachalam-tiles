@@ -34,7 +34,7 @@ export default function Gallery() {
         {filtered.map(item => (
           <div key={item.id} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 group">
             <div className="h-60 overflow-hidden">
-              <img src={item.image_url} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <img src={item.image_url} alt={item.title} width="900" height="600" loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
             <div className="p-5">
               <span className="text-xs font-bold text-brand-indigo uppercase">{item.type} • {item.location}</span>
