@@ -61,13 +61,13 @@ export default function Navbar() {
           <MenuLink to="/quote" className="glass-button glass-button-primary ml-2 px-5 py-2.5 text-sm font-semibold">Get Quote</MenuLink>
         </nav>
 
-        <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(value => !value)} className="xl:hidden glass-button p-2.5 text-brand-slate">{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
+        <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(value => !value)} className="xl:hidden glass-button h-11 w-11 shrink-0 rounded-2xl p-0 text-brand-slate">{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
       </div>
 
-      {open && <div className="xl:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex items-center gap-2 px-2 pb-3"><ExpandingProductSearch className="mobile-product-search flex-1"/><QuickActionPopover/></div>
-        <MenuLink to="/" onClick={closeAll} className="block rounded-xl px-3 py-3 text-sm font-bold text-brand-slate hover:bg-indigo-50">Home</MenuLink>
+      {open && <div className="xl:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex min-w-0 items-center justify-between gap-3 px-1 pb-3"><ExpandingProductSearch className="mobile-product-search flex-1"/><QuickActionPopover/></div>
+        <MenuLink to="/" onClick={closeAll} className="flex min-h-12 items-center rounded-xl px-3 py-3 text-sm font-bold text-brand-slate hover:bg-indigo-50">Home</MenuLink>
         <section className="border-b border-slate-100 py-1">
-          <button type="button" aria-expanded={mobileGroup === 'collections'} onClick={() => setMobileGroup(v => v === 'collections' ? '' : 'collections')} className="flex w-full items-center justify-between px-3 py-3 text-sm font-bold text-brand-slate">Product collections <ChevronDown size={17} className={mobileGroup === 'collections' ? 'rotate-180 transition-transform' : 'transition-transform'}/></button>
+          <button type="button" aria-expanded={mobileGroup === 'collections'} onClick={() => setMobileGroup(v => v === 'collections' ? '' : 'collections')} className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-brand-slate">Product collections <ChevronDown size={17} className={mobileGroup === 'collections' ? 'rotate-180 transition-transform' : 'transition-transform'}/></button>
           {mobileGroup === 'collections' && <div className="grid grid-cols-2 gap-1 pb-3">{PRODUCT_CATEGORIES.map(category => <MenuLink key={category} to={'/products/category/' + encodeURIComponent(category)} onClick={closeAll} className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-indigo">{category}</MenuLink>)}<MenuLink to="/products" onClick={closeAll} className="col-span-2 rounded-lg bg-indigo-50 px-3 py-2.5 text-xs font-bold text-brand-indigo">View complete catalogue <ArrowUpRight size={13} className="inline"/></MenuLink></div>}
         </section>
         <section className="border-b border-slate-100 py-1">
@@ -78,8 +78,8 @@ export default function Navbar() {
           <button type="button" aria-expanded={mobileGroup === 'planning'} onClick={() => setMobileGroup(v => v === 'planning' ? '' : 'planning')} className="flex w-full items-center justify-between px-3 py-3 text-sm font-bold text-brand-slate">Plan your space <ChevronDown size={17} className={mobileGroup === 'planning' ? 'rotate-180 transition-transform' : 'transition-transform'}/></button>
           {mobileGroup === 'planning' && <div className="space-y-1 pb-3">{planningLinks.map(({label,detail,to})=><MenuLink key={label} to={to} onClick={closeAll} className="block rounded-xl bg-slate-50 px-3 py-2.5"><span className="block text-sm font-semibold text-slate-800">{label}</span><span className="text-xs text-slate-500">{detail}</span></MenuLink>)}</div>}
         </section>
-        <MenuLink to="/contact" onClick={closeAll} className="block rounded-xl px-3 py-3 text-sm font-bold text-brand-slate">Contact & showroom</MenuLink>
-        <MenuLink to="/quote" onClick={closeAll} className="glass-button glass-button-primary mt-3 flex w-full py-3 text-sm font-bold">Request a Quote</MenuLink>
+        <MenuLink to="/contact" onClick={closeAll} className="flex min-h-12 items-center rounded-xl px-3 py-3 text-sm font-bold text-brand-slate">Contact & showroom</MenuLink>
+        <MenuLink to="/quote" onClick={closeAll} className="glass-button glass-button-primary mt-3 flex min-h-12 w-full rounded-2xl py-3 text-sm font-bold">Request a Quote</MenuLink>
       </div>}
     </header>
   );
