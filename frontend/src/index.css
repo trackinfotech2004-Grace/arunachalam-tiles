@@ -174,3 +174,25 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
 .whatsapp-button:hover{background:rgba(22,101,52,.98)!important}
 .mobile-contact-whatsapp{background:#15803d!important;border-color:#166534!important;color:#fff!important}
 .mobile-contact-whatsapp:active{background:#166534!important}
+
+
+/* Product search expands as an overlay, never as a flex item that pushes navigation links. */
+.desktop-product-search{position:relative;flex:0 0 44px;width:44px;height:44px}
+.desktop-product-search .product-search-control{position:absolute;left:0;top:0;width:44px;height:44px;z-index:2}
+.desktop-product-search .product-search-control.is-open{width:min(330px,calc(100vw - 32px));border-color:#cbd5e1;box-shadow:0 12px 30px rgba(15,23,42,.14)}
+.product-search-input{height:42px!important;min-height:42px!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding-left:0!important}
+.product-search-input:focus,.product-search-input:focus-visible{outline:0!important;outline-offset:0!important;box-shadow:none!important;border-color:transparent!important}
+.product-search-control:focus-within{border-color:#a5b4fc;box-shadow:0 0 0 2px rgba(99,102,241,.10),0 10px 26px rgba(15,23,42,.12)}
+.desktop-product-search .product-search-control.is-open:focus-within{box-shadow:0 10px 26px rgba(15,23,42,.14)}
+@media(min-width:1280px){
+ header nav{flex-wrap:nowrap;white-space:nowrap}
+ header nav .nav-link,header nav .nav-menu-trigger,header nav .glass-button{white-space:nowrap;flex-shrink:0}
+ header nav .nav-menu-trigger{padding-left:.65rem;padding-right:.65rem}
+}
+@media(max-width:1279px){
+ .desktop-product-search{display:none}
+ .mobile-product-search{position:relative;flex:1 1 0%;width:auto;min-width:0;height:44px}
+ .mobile-product-search .product-search-control{position:relative;left:auto;top:auto;width:100%;height:44px}
+ .mobile-product-search .product-search-control.is-open{width:100%}
+ .mobile-product-search .product-search-input{width:100%;min-width:0}
+}
