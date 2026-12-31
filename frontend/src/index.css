@@ -196,3 +196,16 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
  .mobile-product-search .product-search-control.is-open{width:100%}
  .mobile-product-search .product-search-input{width:100%;min-width:0}
 }
+
+
+/* Final search UX: the icon stays in the navbar; the actual search field opens below it. */
+.desktop-product-search{position:relative;flex:0 0 44px;width:44px;height:44px;z-index:95}
+.desktop-product-search .product-search-toggle{position:relative;z-index:2}
+.desktop-product-search .product-search-panel{position:absolute;top:calc(100% + 20px);left:50%;width:min(560px,calc(100vw - 40px));transform:translateX(-50%);z-index:100}
+.mobile-product-search{position:relative;display:block;flex:1 1 auto;width:100%;min-width:0}
+.mobile-product-search .product-search-panel{position:relative;top:auto;left:auto;width:100%;margin-top:10px;transform:none;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+.product-search-input{outline:none!important;border:0!important;box-shadow:none!important;background:transparent!important;min-height:40px!important;height:40px!important;padding:0!important}
+.product-search-input:focus,.product-search-input:focus-visible{outline:none!important;border:0!important;box-shadow:none!important}
+.product-search-panel:focus-within{border-color:#cbd5e1!important;box-shadow:0 18px 55px rgba(15,23,42,.16)!important}
+.product-search-toggle:focus,.product-search-toggle:focus-visible{outline:none!important;box-shadow:0 0 0 2px rgba(99,102,241,.12),0 5px 16px rgba(15,23,42,.08)!important}
+@media(max-width:1279px){.desktop-product-search{display:none}.mobile-product-search{display:block}}
