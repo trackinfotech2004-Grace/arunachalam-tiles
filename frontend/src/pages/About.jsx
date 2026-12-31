@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, HeartHandshake, Layers3, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Compass, HeartHandshake, Layers3, MapPin, ShieldCheck, Target } from 'lucide-react';
 import { fetchApi } from '../api';
 
 const approach = [
@@ -42,13 +42,23 @@ export default function About() {
 
       <nav aria-label="About page sections" className="sticky top-[68px] z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl md:top-[76px]">
         <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 text-xs font-semibold sm:px-6 md:justify-center md:gap-4">
-          {[['overview','Overview'],['story','Our approach'],...(hasFounder ? [['founder','Founder']] : []),['quality','Quality & choice'],['visit','Visit showroom']].map(([id,label]) => <a key={id} href={'#'+id} className="shrink-0 rounded-full px-3 py-2 text-slate-600 transition hover:bg-indigo-50 hover:text-brand-indigo">{label}</a>)}
+          {[['overview','Overview'],['story','Our approach'],['purpose','Mission & vision'],...(hasFounder ? [['founder','Founder']] : []),['quality','Quality & choice'],['visit','Visit showroom']].map(([id,label]) => <a key={id} href={'#'+id} className="shrink-0 rounded-full px-3 py-2 text-slate-600 transition hover:bg-indigo-50 hover:text-brand-indigo">{label}</a>)}
         </div>
       </nav>
 
       <section id="story" className="mx-auto max-w-7xl scroll-mt-32 px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <div className="mx-auto mb-9 max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-[.2em] text-brand-indigo">The Sri Arunachala experience</p><h2 className="mt-2 text-2xl font-extrabold text-brand-slate sm:text-3xl">A simpler way to choose for your space</h2><p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">From first inspiration to the final selection, explore products and get the information you need to make a confident choice.</p></div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">{approach.map(({icon:Icon,title,text}) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"><span className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-brand-indigo"><Icon size={21}/></span><h3 className="mt-4 text-lg font-bold text-brand-slate">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
+      </section>
+
+      <section id="purpose" className="scroll-mt-32 border-y border-slate-100 bg-white py-14 md:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-8 max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-[.2em] text-brand-indigo">What guides us</p><h2 className="mt-2 text-2xl font-extrabold text-brand-slate sm:text-3xl">Our mission &amp; vision</h2><p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">A clear purpose behind every product choice and every customer conversation.</p></div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8"><span className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-100 text-brand-indigo"><Target size={22}/></span><h3 className="mt-4 text-xl font-bold text-brand-slate">Our mission</h3><p className="mt-2 text-sm leading-7 text-slate-600">To make choosing tiles, ceramics and related products easier through a considered range, clear product information and helpful guidance for every project.</p></article>
+            <article className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8"><span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-700"><Compass size={22}/></span><h3 className="mt-4 text-xl font-bold text-brand-slate">Our vision</h3><p className="mt-2 text-sm leading-7 text-slate-600">To be a dependable destination where homeowners, professionals and project teams can discover suitable surfaces and make confident decisions for the spaces they create.</p></article>
+          </div>
+        </div>
       </section>
 
       {hasFounder && <section id="founder" className="scroll-mt-32 bg-slate-50 py-14 md:py-18"><div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-[.75fr_1.25fr] lg:px-8">
