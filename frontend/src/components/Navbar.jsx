@@ -16,7 +16,7 @@ const planningLinks = [
   { label: 'Contact the showroom', detail: 'Ask a question or get directions', to: '/contact', icon: Phone },
 ];
 
-function MenuLink({ to, children, onClick, className = '' }) {
+const categoryLabel = value => ({'Kitchen wall':'Kitchen Wall','Pooja wall':'Pooja Wall','Bathroom wall':'Bathroom Wall','Bathroom floor':'Bathroom Floor','Portigo wall':'Portico Wall','Portigo floor':'Portico Floor','Picture tiles':'Picture Tiles','Water closets':'Water Closets','Wash basins':'Wash Basins','Steel doors':'Steel Doors','PVC door':'PVC Doors','All ceramic things':'All Ceramic Products','Sanitary and fittings':'Sanitary & Fittings','Flushing and Drainage':'Flushing & Drainage'}[value] || value);\n\nfunction MenuLink({ to, children, onClick, className = '' }) {
   return <Link to={to} onClick={onClick} className={className}>{children}</Link>;
 }
 
@@ -46,7 +46,7 @@ export default function Navbar() {
             <button type="button" aria-expanded={desktopMenu === 'collections'} onClick={() => toggleDesktop('collections')} className={'nav-menu-trigger inline-flex items-center gap-1 rounded-xl px-3 py-2.5 text-sm font-semibold ' + (pathname.startsWith('/products') ? 'active' : '')}>Collections <ChevronDown size={15} /></button>
             {desktopMenu === 'collections' && <div className="absolute left-1/2 top-full z-[80] mt-3 w-[min(760px,calc(100vw-32px))] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_24px_70px_rgba(15,23,42,.22)]">
               <div className="mb-4 flex items-center justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-[.18em] text-brand-indigo">Explore the catalogue</p><h2 className="mt-1 text-lg font-bold text-brand-slate">Find the right collection</h2></div><MenuLink to="/products" onClick={closeAll} className="inline-flex items-center gap-1 text-xs font-bold text-brand-indigo">All products <ArrowUpRight size={14}/></MenuLink></div>
-              <div className="grid grid-cols-3 gap-2">{PRODUCT_CATEGORIES.map(category => <MenuLink key={category} to={'/products/category/' + encodeURIComponent(category)} onClick={closeAll} className="rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-3 text-sm font-medium leading-snug text-slate-700 transition-colors hover:border-indigo-100 hover:bg-indigo-50 hover:text-brand-indigo">{category}</MenuLink>)}</div>
+              <div className="grid grid-cols-3 gap-2">{PRODUCT_CATEGORIES.map(category => <MenuLink key={category} to={'/products/category/' + encodeURIComponent(category)} onClick={closeAll} className="rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-3 text-sm font-medium leading-snug text-slate-700 transition-colors hover:border-indigo-100 hover:bg-indigo-50 hover:text-brand-indigo">{categoryLabel(category)}</MenuLink>)}</div>
             </div>}
           </div>
 
