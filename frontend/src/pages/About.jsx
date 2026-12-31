@@ -62,7 +62,7 @@ export default function About() {
       </section>
 
       {hasFounder && <section id="founder" className="scroll-mt-32 bg-slate-50 py-14 md:py-18"><div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-[.75fr_1.25fr] lg:px-8">
-        {settings.founder_image_url && <img src={settings.founder_image_url} alt={settings.founder_name || 'Founder'} className="mx-auto aspect-square w-full max-w-[320px] rounded-3xl object-cover shadow-lg"/>}
+        {settings.founder_image_url && <img src={settings.founder_image_url} alt={settings.founder_name || 'Founder'} className="mx-auto aspect-square w-full max-w-[320px] rounded-3xl object-cover shadow-lg" width="640" height="640" loading="lazy" decoding="async"/>}
         <div><p className="text-xs font-bold uppercase tracking-[.2em] text-brand-indigo">Leadership</p><h2 className="mt-2 text-2xl font-extrabold text-brand-slate sm:text-3xl">Meet our founder</h2>{settings.founder_name && <h3 className="mt-4 text-xl font-bold text-brand-slate">{settings.founder_name}</h3>}{settings.founder_title && <p className="mt-1 text-sm font-medium text-brand-indigo">{settings.founder_title}</p>}{settings.founder_bio && <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-base">{settings.founder_bio}</p>}</div>
       </div></section>}
 
