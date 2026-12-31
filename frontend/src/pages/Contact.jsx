@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, CheckCircle2, Star, ExternalLink } from 'lucide-react';
 import { fetchApi } from '../api';
 
 export default function Contact({ settings }) {
@@ -25,6 +25,7 @@ export default function Contact({ settings }) {
             <div className="flex items-start gap-3"><Mail className="w-5 h-5 text-brand-indigo mt-1" /><div><h4 className="font-bold">Email</h4><p className="text-sm text-slate-600">{settings?.email || 'info@sriarunachalatiles.com'}</p></div></div>
             <div className="flex items-start gap-3"><Clock className="w-5 h-5 text-brand-indigo mt-1" /><div><h4 className="font-bold">Working Hours</h4><p className="text-sm text-slate-600">{settings?.working_hours || 'Mon - Sat: 9 AM - 8 PM'}</p></div></div>
           </div>
+          <a href={settings?.google_review_url || 'https://maps.app.goo.gl/C6GNZZgCx9W8pufJ9'} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-slate-800 hover:shadow-md transition"><span className="flex items-center gap-3"><span className="grid place-items-center w-10 h-10 rounded-full bg-white"><Star className="w-5 h-5 fill-amber-400 text-amber-500"/></span><span><strong className="block text-sm">Find us on Google</strong><span className="text-xs text-slate-600">Read customer reviews and share your experience.</span></span></span><ExternalLink className="w-4 h-4 shrink-0"/></a>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 space-y-4">
