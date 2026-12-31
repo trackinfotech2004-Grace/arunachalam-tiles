@@ -51,3 +51,11 @@ button:not(.unstyled){backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14
 @media(max-width:767px){.tile3d-stage{height:260px}.tile3d-control{min-height:40px}.product-card-title{font-size:14px}}
 
 @keyframes tile3dSpin{from{transform:scale(1) rotateX(54deg) rotateY(0deg)}to{transform:scale(1) rotateX(54deg) rotateY(360deg)}}
+
+
+/* Hero scroll performance: animate composited opacity layers and keep mobile pinning lighter. */
+.hero-stage-layer,.hero-copy-layer{backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:opacity,transform;contain:paint}
+.hero-stage-layer img,.hero-stage-layer video{transform:translateZ(0);backface-visibility:hidden}
+.hero-scroll-section{isolation:isolate}
+@media(max-width:767px){.hero-scroll-section{min-height:560px}.hero-copy-layer{max-width:100%}.hero-scroll-section .hero-copy h1{font-size:clamp(2rem,8.4vw,3.15rem);line-height:1.05}.hero-scroll-section .hero-copy p:not(.hero-copy-kicker){max-width:34rem}}
+@media(prefers-reduced-motion:reduce){.hero-stage-layer,.hero-copy-layer{will-change:auto}}
