@@ -34,6 +34,6 @@ function SiteLayout(){
  useEffect(()=>{loadSettings();},[]);
  return <div className="min-h-screen flex flex-col">{!isAdmin&&<Navbar/>}<main className="flex-1"><Suspense fallback={<div className="min-h-[45vh] grid place-items-center text-sm text-slate-500">Loading page…</div>}><Routes>
  <Route path="/" element={<Home settings={settings}/>}/><Route path="/products" element={<Products/>}/><Route path="/products/category/:category" element={<Products/>}/><Route path="/products/:id" element={<ProductDetail settings={settings}/>}/><Route path="/gallery" element={<Gallery/>}/><Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact settings={settings}/>}/><Route path="/quote" element={<Quote/>}/><Route path="/calculator" element={<Calculator/>}/><Route path="/admin" element={<AdminPanel onSettingsUpdated={loadSettings}/>}/>
- </Routes></Suspense></main>{!isAdmin&&<><Footer settings={settings}/><FloatingActions settings={settings}/><MobileBottomNav/></>}</div>;
+ </Routes></Suspense></main>{!isAdmin&&<><Footer settings={settings}/><FloatingActions settings={settings}/><MobileBottomNav settings={settings}/></>}</div>;
 }
 export default function App(){return <BrowserRouter><SiteLayout/></BrowserRouter>;}
