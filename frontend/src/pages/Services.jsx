@@ -1,4 +1,5 @@
 import { Hammer, Truck, Ruler, Layers, Sparkles, Building2 } from 'lucide-react';
+import {AccordionList} from '../components/InteractionKit';
 
 const services = [
   { icon: Layers, title: 'Granite & Tile Supply', desc: 'Direct wholesale and retail supply of natural granite, vitrified, porcelain, and ceramic tiles.' },
@@ -25,6 +26,19 @@ export default function Services() {
           </div>
         ))}
       </div>
+      <section className="mt-12 rounded-3xl border border-slate-200 bg-white/85 p-5 shadow-sm backdrop-blur-xl sm:p-8">
+        <div className="mx-auto mb-4 max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-indigo">Helpful information</p>
+          <h2 className="mt-2 text-2xl font-bold text-brand-slate sm:text-3xl">Frequently asked questions</h2>
+          <p className="mt-2 text-sm text-slate-500">A few quick answers to help plan your tile and ceramic project.</p>
+        </div>
+        <AccordionList items={[
+          {title:'Can I visit the showroom to compare tile designs?',body:'Yes. Visit Sri Arunachala Tiles & Ceramics in Pappireddipatti to explore available designs, finishes and sizes in person.'},
+          {title:'Can you help me estimate how many tiles I need?',body:'Use the tile calculator on our website for an initial estimate. For a more accurate requirement, measure the room and allow for cutting and wastage.'},
+          {title:'Can I check product availability before visiting?',body:'You can view the availability shown on each product page and contact the showroom on WhatsApp to confirm current stock.'},
+          {title:'Do you provide guidance on choosing tile sizes and finishes?',body:'Our team can help you compare suitable sizes, finishes and usage options for your home or project.'}
+        ]}/>
+      </section>
     </div>
   );
 }
