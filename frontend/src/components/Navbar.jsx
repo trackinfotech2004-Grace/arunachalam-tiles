@@ -37,7 +37,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] md:h-[76px] flex items-center justify-between gap-4">
         <MenuLink to="/" onClick={closeAll} className="shrink-0" aria-label="Sri Arunachala Tiles & Ceramics home"><Logo className="h-10 md:h-11" /></MenuLink>
 
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1"><ExpandingProductSearch className="mr-2"/><QuickActionPopover className="mr-1"/>
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1"><ExpandingProductSearch className="mr-2"/><QuickActionPopover className="mr-1"/>
           <MenuLink to="/" className={'nav-link ' + (pathname === '/' ? 'active' : '')}>Home</MenuLink>
 
           <div className="relative">
@@ -61,10 +61,10 @@ export default function Navbar() {
           <MenuLink to="/quote" className="glass-button glass-button-primary ml-2 px-5 py-2.5 text-sm font-semibold">Get Quote</MenuLink>
         </nav>
 
-        <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(value => !value)} className="lg:hidden glass-button p-2.5 text-brand-slate">{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
+        <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(value => !value)} className="xl:hidden glass-button p-2.5 text-brand-slate">{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
       </div>
 
-      {open && <div className="lg:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex items-center gap-2 px-2 pb-3"><ExpandingProductSearch className="flex-1"/><QuickActionPopover/></div>
+      {open && <div className="xl:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex items-center gap-2 px-2 pb-3"><ExpandingProductSearch className="flex-1"/><QuickActionPopover/></div>
         <MenuLink to="/" onClick={closeAll} className="block rounded-xl px-3 py-3 text-sm font-bold text-brand-slate hover:bg-indigo-50">Home</MenuLink>
         <section className="border-b border-slate-100 py-1">
           <button type="button" aria-expanded={mobileGroup === 'collections'} onClick={() => setMobileGroup(v => v === 'collections' ? '' : 'collections')} className="flex w-full items-center justify-between px-3 py-3 text-sm font-bold text-brand-slate">Product collections <ChevronDown size={17} className={mobileGroup === 'collections' ? 'rotate-180 transition-transform' : 'transition-transform'}/></button>
