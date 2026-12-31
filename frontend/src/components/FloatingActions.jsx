@@ -1,5 +1,15 @@
-import {Phone,MessageCircle} from 'lucide-react';
+import {MessageCircle} from 'lucide-react';
+
 export default function FloatingActions({settings}){
- const phone=settings?.phone||'';const wa=(settings?.whatsapp||phone).replace(/[^0-9]/g,'');
- return <div className="hidden md:flex fixed bottom-5 right-5 z-50 flex-col gap-3">{phone&&<a href={'tel:'+phone} title="Call Us" className="glass-button glass-button-primary w-12 h-12 rounded-full flex items-center justify-center md:hidden"><Phone className="w-5 h-5"/></a>}{wa&&<a href={'https://wa.me/'+wa+'?text=Hello%20Sri%20Arunachala%20Tiles'} target="_blank" rel="noreferrer" title="Chat on WhatsApp" className="whatsapp-fab w-14 h-14 rounded-full flex items-center justify-center text-white"><MessageCircle className="w-7 h-7"/></a>}</div>;
+ const phone=settings?.phone||'+91 94429 65656';
+ const wa=(settings?.whatsapp||phone).replace(/[^0-9]/g,'');
+ if(!wa) return null;
+ return <a
+  href={'https://wa.me/'+wa+'?text='+encodeURIComponent('Hello Sri Arunachala Tiles & Ceramics, I would like to know more about your products.')}
+  target="_blank"
+  rel="noopener noreferrer"
+  title="Chat on WhatsApp"
+  aria-label="Chat with Sri Arunachala Tiles & Ceramics on WhatsApp"
+  className="whatsapp-fab fixed right-4 bottom-[calc(82px+env(safe-area-inset-bottom))] md:bottom-5 z-[70] w-14 h-14 rounded-full flex items-center justify-center text-white"
+ ><MessageCircle className="w-7 h-7"/></a>;
 }
