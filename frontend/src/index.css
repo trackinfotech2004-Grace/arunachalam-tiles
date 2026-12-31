@@ -166,3 +166,11 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
  article[class*="rounded-"]:hover,a[class*="rounded-"].group:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:480px){
+ p.text-sm{font-size:16px!important;line-height:1.55}
+}
+.whatsapp-button{background:rgba(21,128,61,.96)!important;border-color:rgba(187,247,208,.72)!important}
+.whatsapp-button:hover{background:rgba(22,101,52,.98)!important}
+.mobile-contact-whatsapp{background:#15803d!important;border-color:#166534!important;color:#fff!important}
+.mobile-contact-whatsapp:active{background:#166534!important}
