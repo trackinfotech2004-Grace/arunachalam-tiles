@@ -29,8 +29,8 @@ export default function Quote() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required placeholder="Full Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300" />
-            <input required placeholder="Phone / WhatsApp *" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300" />
+            <input type="text" autoComplete="name" required placeholder="Full Name *" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="w-full min-h-12 px-4 py-3 text-base rounded-xl border border-slate-300" />
+            <input type="tel" inputMode="tel" autoComplete="tel" required placeholder="Phone / WhatsApp *" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <select value={form.product_type} onChange={e => setForm({ ...form, product_type: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300">
@@ -47,8 +47,8 @@ export default function Quote() {
             <input placeholder="Delivery City / Area" value={form.location} onChange={e => setForm({ ...form, location: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300" />
             <input placeholder="Estimated Budget (optional)" value={form.budget} onChange={e => setForm({ ...form, budget: e.target.value })} className="px-4 py-2.5 rounded-xl border border-slate-300" />
           </div>
-          <textarea rows={3} placeholder="Additional notes..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-          <button type="submit" className="w-full bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold py-3.5 rounded-xl shadow transition">
+          <textarea rows={3} placeholder="Additional notes..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="w-full min-h-32 px-4 py-3 text-base rounded-xl border border-slate-300" />
+          <button type="submit" className="w-full min-h-12 bg-brand-indigo hover:bg-brand-indigoDark text-white font-bold px-5 py-3.5 rounded-xl shadow transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
             Submit Quote Request
           </button>
         </form>
