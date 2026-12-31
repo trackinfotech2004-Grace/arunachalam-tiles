@@ -116,7 +116,7 @@ a:not(.glass-button){text-underline-offset:3px}
 .mobile-bottom-nav a,.mobile-bottom-nav button{min-width:44px;min-height:44px}
 footer a,footer li,footer p{overflow-wrap:anywhere}
 @media(max-width:480px){
- body{font-size:16px;line-height:1.55;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ body{font-size:16px;line-height:1.55;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .max-w-7xl,.max-w-6xl,.max-w-3xl,.max-w-2xl{padding-left:16px;padding-right:16px}
  section[class*="py-16"],section[class*="py-20"]{padding-top:48px;padding-bottom:48px}
  .hero-scroll-section{height:100svh;min-height:100svh}
@@ -130,11 +130,6 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
  .mobile-bottom-nav{padding-top:7px}
  .mobile-bottom-nav-inner{gap:2px}
  .mobile-bottom-nav-item{min-height:52px;font-size:10px}
- .mobile-contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 8px 6px;max-width:680px;margin:0 auto}
- .mobile-contact-actions a{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-size:14px;font-weight:750;white-space:nowrap}
- .mobile-contact-call{background:#3d1eb2;color:#fff;border:1px solid #5b45c4}
- .mobile-contact-whatsapp{background:#16a34a;color:#fff;border:1px solid #15803d}
- .mobile-contact-actions svg{width:18px;height:18px;flex:none}
  .mobile-bottom-nav-inner{max-width:100%}
  .rounded-3xl.p-8,.rounded-3xl.p-9{padding:16px}
  form{width:100%;padding:16px!important}
