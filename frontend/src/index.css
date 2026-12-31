@@ -305,3 +305,68 @@ section h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;font-weight:750;le
 }
 
 @media(max-width:767px){.mobile-menu-panel{border-radius:0 0 18px 18px}.mobile-menu-panel a,.mobile-menu-panel section>button{border-radius:14px!important}.mobile-menu-panel section>button{min-height:48px!important}.mobile-menu-panel a.glass-button{border-radius:16px!important}}
+
+/* Final component-scoped control system: primary actions 48px, secondary/icon controls 44px. */
+.glass-button,.hero-action-button,.mobile-contact-actions a,.cta-quote-button{
+ min-height:48px!important;height:48px;max-height:none;border-radius:9999px!important;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:0 20px;line-height:1.15;white-space:nowrap;flex-shrink:0;
+}
+.glass-button:focus-visible,.hero-action-button:focus-visible,.mobile-contact-actions a:focus-visible{
+ outline:3px solid #c4b5fd!important;outline-offset:3px;
+}
+.icon-button-44,.product-search-toggle,.carousel-arrow,.footer-social-link{
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ max-width:44px;max-height:44px;padding:0!important;border-radius:9999px!important;
+ display:inline-grid;place-items:center;flex:none;
+}
+.icon-button-44 svg{width:20px!important;height:20px!important;flex:none}
+.whatsapp-fab{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;border-radius:9999px!important;background:#25D366!important}
+.cta-quote-button{background:#fff!important;color:#3D1EB2!important;border-color:#fff!important}
+.cta-quote-button:hover{background:#F4F2FC!important;color:#2f168f!important}
+.hero-stage-layer img,.hero-stage-layer video{display:block;width:100%!important;height:100%!important;object-fit:cover}
+.hero-scroll-section .hero-actions{align-items:stretch}
+.hero-scroll-section .hero-actions>a{min-height:48px!important;height:48px!important;border-radius:9999px!important}
+.mobile-category-links{gap:8px!important}
+.mobile-category-links>a{min-height:44px!important;border-radius:9999px!important}
+.google-reviews-pill{min-height:44px!important;height:44px;border-radius:9999px!important}
+.showroom-map-card{position:relative;z-index:0;isolation:isolate}
+.showroom-map-card iframe{position:relative;z-index:0;width:100%;height:300px;display:block;border:0}
+.site-header{position:sticky;top:0;z-index:1000;isolation:isolate}
+.site-header .product-search-panel{position:absolute;top:calc(100% + 10px);left:0;right:auto;width:min( min(420px, calc(100vw - 32px)), 420px);max-width:calc(100vw - 32px);z-index:1100}
+.footer-nav-link{display:flex;align-items:center;min-height:44px;padding:8px 0}
+.footer-directions{color:#c4b5fd!important;font-size:13px!important}
+.footer-hours{white-space:nowrap}
+@media(max-width:767px){
+ body{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+ .hero-scroll-section{height:100svh!important;min-height:100svh!important;max-height:100svh!important}
+ .hero-scroll-section>.max-w-7xl{align-items:flex-end!important;padding:0 16px calc(132px + env(safe-area-inset-bottom))!important}
+ .hero-scroll-section .hero-copy{top:auto!important;bottom:0!important;transform:none!important}
+ .hero-scroll-section .hero-copy-layer{max-height:calc(100svh - 205px);overflow:visible}
+ .hero-scroll-section .hero-copy h1{font-size:clamp(28px,8vw,34px)!important;line-height:1.08!important}
+ .hero-scroll-section .hero-copy p:first-child{font-size:12px!important}
+ .hero-scroll-section .hero-actions{width:100%;max-width:100%;display:grid!important;grid-template-columns:1fr;gap:10px!important;margin-top:14px!important}
+ .hero-scroll-section .hero-actions>a{width:100%;min-width:0;padding:0 16px!important}
+ .hero-scroll-section>.absolute.bottom-8{display:none!important}
+ .mobile-menu-panel a.glass-button{min-height:48px!important;height:48px!important;border-radius:9999px!important}
+ .mobile-category-links>a{min-height:44px!important;padding:10px 12px!important}
+ .popular-products-heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px!important;align-items:start!important}
+ .popular-products-heading h2{font-size:clamp(22px,6vw,28px)!important;white-space:nowrap!important}
+ .popular-products-heading p{max-width:27ch;font-size:13px;line-height:1.4}
+ .popular-products-heading>a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+ .popular-product-card{display:flex!important;flex-direction:column!important;height:100%}
+ .popular-product-info{display:flex!important;flex:1;flex-direction:column}
+ .popular-product-specs{margin-top:auto!important;padding-top:12px!important}
+ .popular-product-price{white-space:nowrap!important;font-size:clamp(11px,3.2vw,13px)!important}
+ .reviews-header{display:flex;flex-wrap:wrap;gap:10px!important}
+ .reviews-header-copy{flex:1 1 160px;min-width:0}
+ .google-reviews-pill{min-height:44px!important;height:44px!important}
+ .footer-hours{white-space:normal}
+ .footer-nav-link{min-height:44px}
+}
+@media(min-width:768px){
+ .hero-scroll-section .hero-actions{display:flex;flex-direction:row;align-items:center}
+ .popular-product-card{height:100%;display:flex;flex-direction:column}
+ .popular-product-info{flex:1;display:flex;flex-direction:column}
+ .popular-product-specs{margin-top:auto}
+}
