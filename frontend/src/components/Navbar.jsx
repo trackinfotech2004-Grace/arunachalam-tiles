@@ -68,7 +68,7 @@ export default function Navbar() {
         <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(value => !value)} className="xl:hidden glass-button icon-button-44 h-11 w-11 shrink-0 rounded-full p-0 text-brand-slate">{open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}</button>
       </div>
 
-      {open && <div className="xl:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex min-w-0 items-center justify-between gap-3 px-1 pb-3"><ExpandingProductSearch className="mobile-product-search flex-1"/><QuickActionPopover/></div>
+      {open && <div className="mobile-menu-panel xl:hidden max-h-[calc(100svh-68px)] overflow-y-auto border-t border-slate-200 bg-white/98 px-4 pb-6 pt-3 shadow-xl backdrop-blur-xl"><div className="flex min-w-0 items-center justify-between gap-3 px-1 pb-3"><ExpandingProductSearch className="mobile-product-search flex-1"/><QuickActionPopover/></div>
         <MenuLink to="/" onClick={closeAll} className="flex min-h-12 items-center rounded-xl px-3 py-3 text-sm font-bold text-brand-slate hover:bg-indigo-50">Home</MenuLink>
         <section className="border-b border-slate-100 py-1">
           <button type="button" aria-expanded={mobileGroup === 'collections'} onClick={() => setMobileGroup(v => v === 'collections' ? '' : 'collections')} className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-bold text-brand-slate">Product collections <ChevronDown size={17} className={mobileGroup === 'collections' ? 'rotate-180 transition-transform' : 'transition-transform'}/></button>
