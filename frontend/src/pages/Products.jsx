@@ -1,88 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
-import { fetchApi } from '../api';
-
-const categories = ['All', 'Granite', 'Tiles', 'Marble', 'Quartz', 'Adhesives'];
-
-export default function Products() {
-  const [searchParams] = useSearchParams();
-  const [category, setCategory] = useState(searchParams.get('category') || 'All');
-  const [search, setSearch] = useState('');
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (category !== 'All') params.append('category', category);
-    if (search) params.append('search', search);
-    fetchApi(`/products?${params.toString()}`)
-      .then(setProducts)
-      .finally(() => setLoading(false));
-  }, [category, search]);
-
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-3xl font-extrabold text-brand-slate">Products Catalogue</h1>
-          <p className="text-slate-500 mt-1">Explore granite, vitrified tiles, ceramic wall tiles, and more</p>
-        </div>
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search products..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-indigo"
-          />
-        </div>
-      </div>
-
-      {/* Category Filter */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {categories.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
-              category === cat ? 'bg-brand-indigo text-white shadow' : 'bg-white text-brand-slate border border-slate-200 hover:border-brand-indigo'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {loading ? (
-        <div className="text-center py-20 text-slate-500">Loading products from Supabase...</div>
-      ) : products.length === 0 ? (
-        <div className="text-center py-20 text-slate-500">No products found. Add some from the Admin Panel!</div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map(p => (
-            <Link key={p.id} to={`/products/${p.id}`} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition group">
-              <div className="h-56 overflow-hidden">
-                <img src={p.image_url || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80'} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              </div>
-              <div className="p-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-brand-indigo bg-brand-light px-2.5 py-1 rounded-full">{p.category}</span>
-                  <span className="text-xs text-slate-500">{p.finish}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 mt-3"><h3 className="font-bold text-lg text-brand-slate">{p.name}</h3><span className={`text-[11px] font-bold px-2 py-1 rounded-full whitespace-nowrap ${p.stock_status==='out_of_stock'?'bg-red-100 text-red-700':p.stock_status==='discontinued'?'bg-slate-100 text-slate-600':'bg-emerald-100 text-emerald-700'}`}>{p.stock_status==='out_of_stock'?'Out of stock':p.stock_status==='discontinued'?'Discontinued':'In stock'}</span></div>
-                <p className="text-sm text-slate-500 mt-1">Size: {p.size} • Area: {p.usage_area}</p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="font-bold text-brand-slate">{p.price}</span>
-                  <span className="text-xs font-semibold text-brand-indigo">View Details →</span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+import {useEffect,useState} from 'react';
+import {Link,useSearchParams,useParams} from 'react-router-dom';
+import {Search,ArrowRight,Layers,ChefHat,Flower2,Bath,Grid3X3,Building2,PanelsTopLeft,Image as ImageIcon,Toilet,Droplets,DoorClosed,DoorOpen,Blocks,Wrench,Waves} from 'lucide-react';
+import {fetchApi} from '../api';
+import {PRODUCT_CATEGORIES} from '../productCategories';
+const icons=[Layers,ChefHat,Flower2,Bath,Grid3X3,Building2,PanelsTopLeft,ImageIcon,Toilet,Droplets,DoorClosed,DoorOpen,Blocks,Wrench,Waves];
+export default function Products(){const [params]=useSearchParams();const {category:routeCategory}=useParams();const category=routeCategory?decodeURIComponent(routeCategory):(params.get('category')||'');const [search,setSearch]=useState('');const [products,setProducts]=useState([]);const [loading,setLoading]=useState(false);
+useEffect(()=>{if(!category)return;setLoading(true);const q=new URLSearchParams({category});if(search)q.set('search',search);fetchApi('/products?'+q).then(setProducts).catch(()=>setProducts([])).finally(()=>setLoading(false));},[category,search]);
+return <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 md:py-12 animate-fade-up">{!category?<><div className="mb-6 md:mb-9"><p className="text-xs uppercase tracking-[.2em] text-brand-indigo font-semibold">Explore our collections</p><h1 className="text-2xl md:text-4xl font-bold text-brand-slate mt-2">Product Categories</h1><p className="text-sm md:text-base text-slate-500 mt-2">Choose a category to explore designs, sizes and finishes.</p></div><div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">{PRODUCT_CATEGORIES.map((c,i)=>{const Icon=icons[i];return <Link key={c} to={'/products/category/'+encodeURIComponent(c)} className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-lg transition"><div className="h-24 sm:h-36 bg-gradient-to-br from-slate-100 to-slate-200 grid place-items-center"><Icon className="w-9 h-9 md:w-12 md:h-12 text-slate-500 group-hover:text-brand-indigo transition" strokeWidth={1.5}/></div><div className="p-3 md:p-4 flex items-center justify-between gap-1"><h2 className="text-xs sm:text-sm md:text-base font-semibold text-brand-slate leading-snug">{c}</h2><ArrowRight className="w-4 h-4 shrink-0 text-brand-indigo"/></div></Link>})}</div></>:<><Link to="/products" className="text-sm text-brand-indigo font-semibold">← All categories</Link><div className="mt-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div><p className="text-xs uppercase tracking-widest text-brand-indigo">Product category</p><h1 className="text-2xl md:text-4xl font-bold text-brand-slate mt-1">{category}</h1><p className="text-sm text-slate-500 mt-1">Choose a design to view details and try the interactive 3D preview.</p></div><div className="relative w-full sm:w-72"><Search className="w-4 h-4 absolute left-3 top-3 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search this category" className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm"/></div></div>{loading?<p className="py-16 text-center text-slate-500">Loading collection…</p>:products.length===0?<div className="py-16 text-center text-slate-500">No products in this category yet. Please check back soon.</div>:<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">{products.map(p=><Link key={p.id} to={'/products/'+p.id} className="rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-lg transition"><div className="aspect-square bg-slate-100"><img src={p.image_url} alt={p.name} className="w-full h-full object-cover" loading="lazy"/></div><div className="p-3 md:p-4"><p className="text-[10px] uppercase tracking-wide text-brand-indigo">{p.sub_category||p.category}</p><h2 className="text-sm md:text-base font-semibold text-brand-slate mt-1 leading-snug">{p.name}</h2><p className="text-xs text-slate-500 mt-1">{p.size}</p><p className="text-xs font-semibold mt-2 text-brand-indigo">View product →</p></div></Link>)}</div>}</>}</div>}
