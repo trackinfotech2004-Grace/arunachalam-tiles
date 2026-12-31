@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowRight,CheckCircle2,Truck,Shield,Wrench,Phone,MapPin} from 'lucide-react';
+import {ArrowRight,CheckCircle2,Truck,Shield,Wrench,Phone,MapPin,Star,Quote,ExternalLink} from 'lucide-react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {fetchApi} from '../api';
@@ -31,5 +31,49 @@ export default function Home({settings}){
  <section className="bg-brand-light py-16"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="flex items-end justify-between mb-10"><div><h2 className="text-3xl font-extrabold text-brand-slate">Popular Products</h2><p className="text-slate-600 mt-1">Hand-picked bestsellers from our live catalogue</p></div><Link to="/products" className="text-brand-indigo font-semibold flex items-center gap-1">View All <ArrowRight size={16}/></Link></div><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">{featured.map(p=><Link key={p.id} to={'/products/'+p.id} className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition group"><div className="h-48 overflow-hidden"><img src={p.image_url||'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80'} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500"/></div><div className="p-4"><span className="text-xs font-bold text-brand-indigo uppercase">{p.category}</span><div className="flex items-center justify-between gap-2 mt-1"><h3 className="font-bold text-brand-slate">{p.name}</h3><span className={`text-[10px] font-bold px-2 py-1 rounded-full whitespace-nowrap ${p.stock_status==='out_of_stock'?'bg-red-100 text-red-700':p.stock_status==='discontinued'?'bg-slate-100 text-slate-600':'bg-emerald-100 text-emerald-700'}`}>{p.stock_status==='out_of_stock'?'Out of stock':p.stock_status==='discontinued'?'Discontinued':'In stock'}</span></div><p className="text-xs text-slate-500 mt-1">{p.size} • {p.finish}</p><p className="text-sm font-bold mt-3">{p.price}</p></div></Link>)}</div></div></section>
  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><div className="grid grid-cols-1 md:grid-cols-4 gap-6">{[{icon:Shield,title:'Premium Quality',desc:'Grade-A granite slabs & branded vitrified tiles.'},{icon:CheckCircle2,title:'Transparent Pricing',desc:'Best wholesale & retail rates with no hidden charges.'},{icon:Truck,title:'Fast Delivery',desc:'Safe doorstep delivery across nearby districts.'},{icon:Wrench,title:'Expert Fitting',desc:'Precision cutting, polishing, and countertop installation.'}].map((item,i)=><div key={i} className="bg-white/70 backdrop-blur p-6 rounded-2xl border border-white shadow-sm"><item.icon className="w-8 h-8 text-brand-indigo mb-3"/><h3 className="font-bold text-lg text-brand-slate">{item.title}</h3><p className="text-sm text-slate-500 mt-2">{item.desc}</p></div>)}</div></section>
  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="bg-brand-indigo text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl"><div><h2 className="text-2xl md:text-3xl font-extrabold">Ready to Transform Your Space?</h2><p className="text-indigo-100 mt-2">Call us or send your floor plan for an instant free estimate.</p></div><div className="flex flex-wrap gap-4"><a href={settings?.phone?'tel:'+settings.phone:'/contact'} className="glass-button px-6 py-3"><Phone size={16}/> Call Showroom</a><Link to="/quote" className="glass-button glass-button-primary px-6 py-3">Request Quote</Link></div></div></section>
+ <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20" aria-labelledby="google-reviews-heading">
+ <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white/80 backdrop-blur-xl shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
+  <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-amber-50/80 via-white/40 to-indigo-50/60"/>
+  <div className="relative px-5 pt-7 pb-6 sm:px-8 sm:pt-9 md:px-10">
+   <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+    <div>
+     <p className="text-[11px] font-bold tracking-[.22em] uppercase text-brand-indigo mb-2">Real voices · Google reviews</p>
+     <h2 id="google-reviews-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-brand-slate">What our customers say</h2>
+     <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">A transparent look at feedback shared publicly by customers of Sri Arunachala Tiles &amp; Ceramics.</p>
+    </div>
+    <div className="flex items-center gap-3 self-start md:self-auto rounded-2xl border border-amber-200/80 bg-white/85 px-4 py-3 shadow-sm">
+     <div className="text-3xl font-extrabold tracking-tight text-brand-slate">4.8<span className="text-lg text-slate-500">/5</span></div>
+     <div><div className="flex items-center gap-0.5 text-amber-500" aria-label="Google rating 4.8 out of 5">{[0,1,2,3,4].map(i=><Star key={i} size={15} fill="currentColor" strokeWidth={1.5}/>)}</div><p className="text-[11px] text-slate-500 mt-0.5">Based on 5 Google reviews</p></div>
+    </div>
+   </div>
+  </div>
+  <div className="relative overflow-hidden border-y border-slate-200/70 py-4 sm:py-5" onMouseEnter={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='paused';}} onMouseLeave={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='running';}} onFocusCapture={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='paused';}} onBlurCapture={e=>{const t=e.currentTarget.querySelector('.google-review-track');if(t)t.style.animationPlayState='running';}}>
+   <div className="google-review-track flex w-max gap-4 px-4 sm:gap-5 sm:px-6" style={{animation:'googleReviewMarquee 34s linear infinite'}}>
+    {[0,1].map(copy=><div key={copy} className="flex shrink-0 gap-4 sm:gap-5" aria-hidden={copy===1}>
+     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
+      <Quote className="w-5 h-5 text-amber-500/80"/>
+      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“All types of Tiles and Ceramics available.”</p>
+      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
+     </article>
+     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
+      <Quote className="w-5 h-5 text-amber-500/80"/>
+      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“Value for money.”</p>
+      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
+     </article>
+     <article className="w-[min(78vw,310px)] sm:w-[340px] min-h-[174px] rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-sm flex flex-col justify-between">
+      <Quote className="w-5 h-5 text-amber-500/80"/>
+      <p className="text-[15px] sm:text-base leading-relaxed font-medium text-slate-800">“Good 👍”</p>
+      <div className="flex items-center justify-between gap-2 pt-3"><span className="text-xs text-slate-500">Google customer review</span><span className="flex text-amber-500" aria-label="5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={12} fill="currentColor"/>)}</span></div>
+     </article>
+    </div>)}
+   </div>
+  </div>
+  <div className="relative flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-5 sm:px-8 md:px-10">
+   <p className="text-xs sm:text-sm text-slate-500 text-center sm:text-left">Review excerpts are shown as published; see Google for the full reviews and latest rating.</p>
+   <a href={settings?.google_review_url||'https://maps.app.goo.gl/C6GNZZgCx9W8pufJ9'} target="_blank" rel="noopener noreferrer" className="glass-button glass-button-primary inline-flex items-center justify-center gap-2 px-5 py-3 whitespace-nowrap">See all Google reviews <ExternalLink size={16}/></a>
+  </div>
+ </div>
+ <style>{`@keyframes googleReviewMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.google-review-track{animation:none!important;transform:none!important}}.google-review-track{will-change:transform}`}</style>
+ </section>
  </div>;
 }
