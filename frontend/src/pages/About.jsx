@@ -33,7 +33,7 @@ export default function About() {
           <div className="relative">
             <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-indigo-200/50 to-amber-100/60 blur-2xl"/>
             <div className="relative overflow-hidden rounded-3xl border border-white bg-white p-2 shadow-xl">
-              <img src={settings.founder_image_url || 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1000&q=80'} alt={settings.founder_image_url ? (settings.founder_name || 'Founder of Sri Arunachala Tiles & Ceramics') : 'Interior featuring premium tiles'} className="max-h-[520px] min-h-[280px] w-full rounded-2xl object-cover sm:min-h-[360px]" fetchPriority="high"/>
+              <img src={settings.founder_image_url || 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1000&q=80'} alt={settings.founder_image_url ? (settings.founder_name || 'Founder of Sri Arunachala Tiles & Ceramics') : 'Interior featuring premium tiles'} width="1000" height="750" className="max-h-[520px] min-h-[280px] w-full rounded-2xl object-cover sm:min-h-[360px]" fetchPriority="high" decoding="async"/>
               {settings.founder_name && <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/40 bg-white/90 p-4 shadow-lg backdrop-blur-lg"><p className="text-[10px] font-bold uppercase tracking-[.18em] text-brand-indigo">Founder</p><p className="mt-1 text-lg font-bold text-brand-slate">{settings.founder_name}</p>{settings.founder_title && <p className="text-xs text-slate-500">{settings.founder_title}</p>}</div>}
             </div>
           </div>
