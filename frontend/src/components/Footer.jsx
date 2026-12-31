@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Star } from 'lucide-react';
 import Logo from './Logo';
 
 function SocialIcon({ name }) {
@@ -23,7 +23,8 @@ export default function Footer({ settings }) {
         <div>
           <div className="bg-white inline-block p-3 rounded-xl mb-4"><Logo className="h-9" /></div>
           <p className="text-sm text-slate-300 leading-relaxed">Your trusted destination for premium granite, vitrified tiles, ceramic wall tiles, and custom stone fabrication.</p>
-          <div className="flex items-center gap-3 mt-5" aria-label="Social media links">
+          <a href={settings?.google_review_url || 'https://maps.app.goo.gl/C6GNZZgCx9W8pufJ9'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 mb-1 rounded-full bg-white text-slate-800 border border-slate-200 px-4 py-2.5 text-sm font-semibold shadow-sm hover:shadow-md transition"><Star className="w-4 h-4 text-amber-500 fill-amber-400"/> Read our Google reviews</a>
+          <div className="flex items-center gap-3 mt-3" aria-label="Social media links">
             {socials.filter(item => settings?.[item.key]?.trim()).map(item => (
               <a key={item.key} href={settings[item.key]} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label} className={`w-10 h-10 rounded-full flex items-center justify-center text-white shadow-md transition-transform hover:-translate-y-1 ${item.color}`}>
                 <SocialIcon name={item.icon} />
