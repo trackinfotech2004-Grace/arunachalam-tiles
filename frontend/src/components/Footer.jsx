@@ -46,10 +46,10 @@ export default function Footer({ settings }) {
         <div>
           <h3 className="text-white font-bold mb-4">Contact Showroom</h3>
           <ul className="space-y-3 text-sm text-slate-300">
-            <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 mt-0.5 text-brand-light shrink-0" /> {settings?.address || 'Main Road, Tiruvannamalai, Tamil Nadu'}</li>
-            <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 text-brand-light shrink-0" /> {settings?.phone || '+91 98765 43210'}</li>
+            <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 mt-0.5 text-brand-light shrink-0" /><span>{settings?.address || '3/835A, Kolimekkanur, Pappireddipatti, Dharmapuri, Tamil Nadu 636905' }<a href={settings?.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=3%2F835A%2C%20Kolimekkanur%2C%20Pappireddipatti%2C%20Dharmapuri%2C%20Tamil%20Nadu%20636905'} target="_blank" rel="noopener noreferrer" className="block text-xs text-indigo-300 hover:text-white underline underline-offset-2 mt-1">Get directions</a></span></li>
+            <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 text-brand-light shrink-0" /> {settings?.phone || '+91 94429 65656'}</li>
             <li className="flex items-center gap-2.5"><Mail className="w-4 h-4 text-brand-light shrink-0" /> {settings?.email || 'info@sriarunachalatiles.com'}</li>
-            <li className="flex items-start gap-2.5"><Clock className="w-4 h-4 mt-0.5 text-brand-light shrink-0" /> {settings?.working_hours || 'Mon - Sat: 9:00 AM - 8:00 PM'}</li>
+            <li className="flex items-start gap-2.5"><Clock className="w-4 h-4 mt-0.5 text-brand-light shrink-0" /> {settings?.working_hours || 'Monday - Sunday: 9:00 AM - 8:00 PM'}</li>
           </ul>
         </div>
       </div>
