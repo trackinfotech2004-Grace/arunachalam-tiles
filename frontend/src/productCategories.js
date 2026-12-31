@@ -1,0 +1,1 @@
+export const PRODUCT_CATEGORIES=["Floor Tiles","Kitchen wall","Pooja wall","Bathroom wall","Bathroom floor","Portigo wall","Portigo floor","Picture tiles","Water closets","Wash basins","Steel doors","PVC door","All ceramic things","Sanitary and fittings","Flushing and Drainage"];
