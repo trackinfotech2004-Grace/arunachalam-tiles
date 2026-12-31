@@ -36,9 +36,9 @@ export default function Contact({ settings }) {
             </div>
           )}
           <input type="text" autoComplete="name" required placeholder="Your Name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="w-full min-h-12 px-4 py-3 text-base rounded-xl border border-slate-300" />
-          <input type="tel" inputMode="tel" autoComplete="tel" required placeholder="Phone Number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="w-full min-h-32 px-4 py-3 text-base rounded-xl border border-slate-300" />
-          <input type="email" inputMode="email" autoComplete="email" placeholder="Email (optional)" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
-          <textarea required rows={4} placeholder="Your requirement or message..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-slate-300" />
+          <input type="tel" inputMode="tel" autoComplete="tel" required placeholder="Phone Number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="w-full min-h-12 px-4 py-3 text-base rounded-xl border border-slate-300" />
+          <input type="email" inputMode="email" autoComplete="email" placeholder="Email (optional)" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="w-full min-h-12 px-4 py-3 text-base rounded-xl border border-slate-300" />
+          <textarea required rows={4} placeholder="Your requirement or message..." value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="w-full min-h-32 px-4 py-3 text-base rounded-xl border border-slate-300" />
           <button type="submit" className="w-full min-h-12 bg-brand-indigo hover:bg-brand-indigoDark active:scale-[.99] text-white font-bold px-5 py-3 rounded-xl transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
             Submit Message
           </button>
