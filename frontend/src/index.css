@@ -232,3 +232,65 @@ footer a,footer li,footer p{overflow-wrap:anywhere}
  .slick-dots li button{width:10px!important;height:10px!important;padding:0!important;border-radius:50%!important}
  .slick-dots li button:before{font-size:7px!important;line-height:10px!important}
 }
+
+
+/* Consolidated responsive corrections — final overrides intentionally target the original global button cascade. */
+button.unstyled,.unstyled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important;transition:none!important}
+button.unstyled:hover,.unstyled:hover{transform:none!important;box-shadow:none!important}
+button.unstyled:focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+.carousel-dot,.review-dot{width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important;padding:0!important;border:0!important;border-radius:999px!important;box-shadow:none!important;backdrop-filter:none!important}
+.carousel-dot.is-active,.review-dot.is-active{width:22px!important;height:8px!important}
+.carousel-arrow{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.icon-button-44{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.icon-button-44 svg{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex:none!important}
+.whatsapp-fab{background:#25D366!important;color:#fff!important;border:1px solid #1eaf52!important;box-shadow:0 10px 28px rgba(37,211,102,.32)!important;backdrop-filter:none!important}
+.whatsapp-fab:hover{background:#1fb85a!important;box-shadow:0 14px 32px rgba(31,184,90,.4)!important}
+.site-header{z-index:1000!important;isolation:isolate}
+.site-header [data-header-popover]{z-index:1010!important}
+.showroom-map-card{position:relative;z-index:0;isolation:isolate;transform:translateZ(0)}
+.showroom-map-card iframe{position:relative;z-index:0;display:block;width:100%;height:300px;max-width:100%;background:#f4f2fc}
+.footer-social-link{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}
+.footer-nav-link{display:flex;align-items:center;min-height:40px;padding:7px 0;line-height:1.45}
+.footer-directions{color:#c4b5fd!important;font-size:13px!important}
+.footer-hours{white-space:normal}
+.cta-quote-button{background:#fff!important;color:#3D1EB2!important;border:1px solid #fff!important;box-shadow:0 8px 22px rgba(20,12,60,.18)!important}
+.cta-quote-button:hover{background:#F4F2FC!important;color:#2f168f!important}
+@media(max-width:767px){
+ .hero-scroll-section{height:100svh!important;min-height:100svh!important;max-height:100svh!important}
+ .hero-scroll-section>.max-w-7xl{align-items:flex-end!important;padding:0 16px calc(145px + env(safe-area-inset-bottom))!important}
+ .hero-scroll-section .hero-copy{top:auto!important;bottom:0!important;transform:none!important}
+ .hero-scroll-section .hero-copy p:first-child{font-size:12px!important;line-height:1.35!important;margin-bottom:10px!important}
+ .hero-scroll-section .hero-copy h1{font-size:clamp(28px,8vw,34px)!important;line-height:1.08!important;max-width:100%!important}
+ .hero-scroll-section .hero-copy>p:not(:first-child){font-size:14px!important;line-height:1.45!important;margin-top:10px!important}
+ .hero-scroll-section .hero-actions{margin-top:14px!important;gap:9px!important}
+ .hero-scroll-section .hero-action-button{min-height:44px!important;height:auto!important;padding:10px 14px!important;font-size:14px!important;border-radius:14px!important}
+ .hero-scroll-section>.absolute.bottom-8{display:none!important}
+ .hero-scroll-section .hero-copy-layer{max-height:calc(100svh - 210px);overflow:visible}
+ .mobile-category-links{gap:8px!important}
+ .mobile-category-links a{min-height:44px!important;display:flex;align-items:center;padding:10px 12px!important}
+ .reviews-header{align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important}
+ .reviews-header-copy{min-width:0;flex:1 1 150px}
+ .reviews-header .google-reviews-pill{min-height:42px!important;padding:10px 13px!important}
+ .popular-products-heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:start!important;column-gap:12px!important;row-gap:8px!important;margin-bottom:24px!important}
+ .popular-products-heading>div{min-width:0}
+ .popular-products-heading h2{font-size:clamp(22px,6.2vw,28px)!important;line-height:1.15!important;white-space:normal!important}
+ .popular-products-heading p{font-size:13px!important;line-height:1.4!important;max-width:28ch}
+ .popular-products-heading>a{align-self:start;white-space:nowrap!important;margin-top:3px}
+ .popular-product-card{display:flex!important;flex-direction:column!important;height:100%}
+ .popular-product-card .popular-product-info{display:flex;flex:1;flex-direction:column;padding:12px!important}
+ .popular-product-card .popular-product-specs{margin-top:auto!important;padding-top:12px!important;font-size:13px!important;line-height:1.4!important}
+ .popular-product-card .popular-product-price{white-space:nowrap!important;font-size:13px!important}
+ .footer-social-link{width:44px!important;height:44px!important}
+ .showroom-map-card iframe{height:300px!important}
+}
+@media(min-width:768px){
+ .popular-product-card{display:flex;flex-direction:column;height:100%}
+ .popular-product-card .popular-product-info{display:flex;flex:1;flex-direction:column}
+ .popular-product-card .popular-product-specs{margin-top:auto;padding-top:14px}
+}
+@media(max-width:480px){
+ .hero-scroll-section .hero-copy-layer{max-height:calc(100svh - 200px)}
+ .hero-scroll-section .hero-copy h1{font-size:clamp(27px,7.8vw,32px)!important}
+ .hero-scroll-section .hero-copy>p:not(:first-child){font-size:14px!important}
+}
+@media(min-width:768px) and (max-width:1024px){.site-header nav{gap:0!important}}
