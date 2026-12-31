@@ -16,7 +16,9 @@ const planningLinks = [
   { label: 'Contact the showroom', detail: 'Ask a question or get directions', to: '/contact', icon: Phone },
 ];
 
-const categoryLabel = value => ({'Kitchen wall':'Kitchen Wall','Pooja wall':'Pooja Wall','Bathroom wall':'Bathroom Wall','Bathroom floor':'Bathroom Floor','Portigo wall':'Portico Wall','Portigo floor':'Portico Floor','Picture tiles':'Picture Tiles','Water closets':'Water Closets','Wash basins':'Wash Basins','Steel doors':'Steel Doors','PVC door':'PVC Doors','All ceramic things':'All Ceramic Products','Sanitary and fittings':'Sanitary & Fittings','Flushing and Drainage':'Flushing & Drainage'}[value] || value);\n\nfunction MenuLink({ to, children, onClick, className = '' }) {
+const categoryLabel = value => ({'Kitchen wall':'Kitchen Wall','Pooja wall':'Pooja Wall','Bathroom wall':'Bathroom Wall','Bathroom floor':'Bathroom Floor','Portigo wall':'Portico Wall','Portigo floor':'Portico Floor','Picture tiles':'Picture Tiles','Water closets':'Water Closets','Wash basins':'Wash Basins','Steel doors':'Steel Doors','PVC door':'PVC Doors','All ceramic things':'All Ceramic Products','Sanitary and fittings':'Sanitary & Fittings','Flushing and Drainage':'Flushing & Drainage'}[value] || value);
+
+function MenuLink({ to, children, onClick, className = '' }) {
   return <Link to={to} onClick={onClick} className={className}>{children}</Link>;
 }
 
